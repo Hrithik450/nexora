@@ -1,0 +1,20 @@
+{
+  "name": "@lms/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "SERVER_PORT=3001 tsx watch --env-file-if-exists=../../.env --tsconfig ../../tsconfig.base.json src/index.ts",
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --packages=external --tsconfig=../../tsconfig.base.json --outfile=dist/index.mjs",
+    "start": "node --env-file-if-exists=../../.env dist/index.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.14.1",
+    "@lms/api": "workspace:*",
+    "@lms/auth": "workspace:*",
+    "@lms/db": "workspace:*",
+    "@lms/shared": "workspace:*",
+    "hono": "^4.12.14"
+  }
+}
