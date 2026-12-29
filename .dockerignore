@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+!.env.example
+**/node_modules
+**/dist
+**/.turbo
+**/*.tsbuildinfo
+storage
+apps/mobile/android
+*.apk
+*.aab
+*.keystore
+*.jks
+.DS_Store
