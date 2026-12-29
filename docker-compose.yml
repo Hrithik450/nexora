@@ -17,11 +17,14 @@ services:
       retries: 10
 
   api:
+    image: ghcr.io/hrithik450/nexora-api:latest
     build:
       context: .
       dockerfile: Dockerfile
       target: api
     restart: unless-stopped
+    labels:
+      - com.centurylinklabs.watchtower.enable=true
     depends_on:
       db:
         condition: service_healthy
@@ -56,6 +59,7 @@ services:
       retries: 10
 
   web:
+    image: ghcr.io/hrithik450/nexora-web:latest
     build:
       context: .
       dockerfile: Dockerfile
@@ -65,6 +69,8 @@ services:
         VITE_APP_URL: ${VITE_APP_URL:-}
         VITE_GOOGLE_CLIENT_ID: ${VITE_GOOGLE_CLIENT_ID:-}
     restart: unless-stopped
+    labels:
+      - com.centurylinklabs.watchtower.enable=true
     depends_on:
       api:
         condition: service_healthy
@@ -75,6 +81,18 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+
+  watchtower:
+    image: containrrr/watchtower:latest
+    restart: unless-stopped
+    environment:
+      DOCKER_API_VERSION: "1.44"
+      WATCHTOWER_CLEANUP: "true"
+      WATCHTOWER_LABEL_ENABLE: "true"
+      WATCHTOWER_POLL_INTERVAL: ${WATCHTOWER_POLL_INTERVAL:-60}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /root/.docker/config.json:/config.json:ro
 
 volumes:
   nexora_pgdata:

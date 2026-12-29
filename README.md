@@ -15,8 +15,9 @@ docker compose up -d --build
 Services started by `docker compose`:
 
 - `db`: PostgreSQL 16 (`postgres:16-alpine`) with persistent volume `nexora_pgdata`
-- `api`: `@lms/server` (`Dockerfile` target `api`) on port `3001` with FFmpeg, automatic `drizzle-kit push` (`DB_AUTO_PUSH=true`), and idempotent initial seed (`DB_AUTO_SEED=true`)
-- `web`: Nginx serving `@lms/web` (`Dockerfile` target `web`) on port `${WEB_PORT:-8080}` and reverse-proxying `/api` and `/health` to `api`
+- `api`: `@lms/server` (`ghcr.io/hrithik450/nexora-api:latest`) on port `3001` with FFmpeg, automatic `drizzle-kit push` (`DB_AUTO_PUSH=true`), and idempotent initial seed (`DB_AUTO_SEED=true`)
+- `web`: Nginx serving `@lms/web` (`ghcr.io/hrithik450/nexora-web:latest`) on port `${WEB_PORT:-8080}` and reverse-proxying `/api` and `/health` to `api`
+- `watchtower`: Automatically pulls updated `nexora-api` and `nexora-web` images from GHCR when `main` changes
 
 Check service status and health:
 
