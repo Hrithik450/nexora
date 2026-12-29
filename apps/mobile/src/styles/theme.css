@@ -1,0 +1,48 @@
+/* Udemy-inspired light & charcoal theme (preserving Space Grotesk font) */
+:root{
+  --bg-base:#ffffff;
+  --bg-subtle:#f7f9fa;
+  --bg-dark:#1c1d1f;
+  --bg-page:#f7f9fa;
+
+  --surface:#ffffff;
+  --surface-border:#d1d7dc;
+  --surface-divider:#e4e8eb;
+  --surface-solid:#f7f9fa;
+  --surface-deep:#1c1d1f;
+  --video-bg:#1c1d1f;
+
+  --primary-400:#a435f0;
+  --primary-500:#6d28d2;
+  --primary-600:#5022c3;
+  --accent-400:#6d28d2;
+  --star:#b4690e;
+  --highlight:#eceb98;
+
+  --text:#2d2f31;
+  --text-strong:#1c1d1f;
+  --text-muted:#6a6f73;
+  --text-faint:#6a6f73;
+  --on-primary:#ffffff;
+
+  --track:#d1d7dc;
+
+  --radius-card:8px;
+  --radius-button:6px;
+  --radius-chip:4px;
+  --radius-pill:4px;
+  --border:1px solid var(--surface-border);
+
+  --font:'Space Grotesk',system-ui,sans-serif;
+}
+body{background:var(--bg-page);color:var(--text);font-family:var(--font)}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}

@@ -1,0 +1,13 @@
+@import "./styles/fonts.css";
+@import "./styles/theme.css";
+@import "tailwindcss";
+@import "../../../packages/ui/src/styles/theme.dark.css";
+@source "../../../packages/ui/src";
+
+html,
+body {
+  min-height: 100%;
+  background: #f7f9fa;
+  color: #2d2f31;
+  font-family: var(--font);
+}
