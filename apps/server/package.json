@@ -10,11 +10,17 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1198.0",
     "@hono/node-server": "^1.14.1",
     "@lms/api": "workspace:*",
     "@lms/auth": "workspace:*",
     "@lms/db": "workspace:*",
     "@lms/shared": "workspace:*",
-    "hono": "^4.12.14"
+    "drizzle-orm": "^0.45.4",
+    "google-auth-library": "^11.4.1",
+    "hono": "^4.12.14",
+    "jose": "^6.2.13",
+    "pg": "^8.23.1",
+    "zod": "^4.3.6"
   }
 }
