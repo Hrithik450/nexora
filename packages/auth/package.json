@@ -1,0 +1,17 @@
+{
+  "name": "@lms/auth",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@lms/shared": "workspace:*",
+    "google-auth-library": "^11.4.1",
+    "jose": "^6.2.13"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}
