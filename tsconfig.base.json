@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "paths": {
+      "@lms/shared": ["./packages/shared/src/index.ts"],
+      "@lms/shared/*": ["./packages/shared/src/*"],
+      "@lms/db": ["./packages/db/src/index.ts"],
+      "@lms/db/*": ["./packages/db/src/*"],
+      "@lms/auth": ["./packages/auth/src/index.ts"],
+      "@lms/auth/*": ["./packages/auth/src/*"],
+      "@lms/api": ["./packages/api/src/index.ts"],
+      "@lms/api/*": ["./packages/api/src/*"],
+      "@lms/sdk": ["./packages/sdk/src/index.ts"],
+      "@lms/sdk/*": ["./packages/sdk/src/*"],
+      "@lms/ui": ["./packages/ui/src/index.ts"],
+      "@lms/ui/*": ["./packages/ui/src/*"]
+    }
+  }
+}

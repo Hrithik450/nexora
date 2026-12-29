@@ -1,0 +1,58 @@
+{
+  "name": "lms-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.22.0",
+  "scripts": {
+    "dev": "turbo dev",
+    "dev:server": "pnpm --filter @lms/server dev",
+    "dev:web": "pnpm --filter @lms/web dev",
+    "dev:mobile": "pnpm --filter @lms/mobile dev",
+    "build": "turbo build",
+    "build:server": "pnpm --filter @lms/server build",
+    "build:web": "pnpm --filter @lms/web build",
+    "build:mobile": "pnpm --filter @lms/mobile build",
+    "start": "pnpm --filter @lms/server start",
+    "typecheck": "turbo typecheck",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx packages/db/src/migrate.ts",
+    "db:push": "drizzle-kit push",
+    "db:seed": "tsx packages/db/src/seed.ts",
+    "db:studio": "drizzle-kit studio"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.14.1",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.12.14",
+    "jose": "^6.2.13",
+    "lucide-react": "^1.61.0",
+    "pg": "^8.23.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "sonner": "^2.0.8",
+    "zod": "^4.3.6",
+    "zustand": "^5.0.16"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.18",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "drizzle-kit": "^0.31.11",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.1.18",
+    "tsx": "^4.21.0",
+    "turbo": "^2.11.13",
+    "typescript": "^5.8.3",
+    "vite": "^7.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "@tailwindcss/oxide"
+    ]
+  }
+}
