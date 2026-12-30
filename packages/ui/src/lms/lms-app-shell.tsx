@@ -248,7 +248,7 @@ export function LmsAppShell({
             ? 'courses'
             : route.kind === 'course-create' || route.kind === 'course-manage'
               ? 'courses'
-              : 'overview'
+              : 'dashboard'
       : user?.role === 'teacher'
         ? route.kind === 'profile'
           ? 'profile'
