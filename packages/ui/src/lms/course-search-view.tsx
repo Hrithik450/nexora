@@ -356,11 +356,11 @@ export function CourseSearchView({
                       className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                     />
                   </div>
-                  <h2 className="line-clamp-2 text-base font-bold leading-snug text-[#1c1d1f] group-hover:text-[#5b3df5]">
+                  <h2 className="line-clamp-2 min-h-[2.75rem] text-base font-bold leading-snug text-[#1c1d1f] group-hover:text-[#5b3df5]">
                     {c.title}
                   </h2>
                   <p className="line-clamp-1 text-xs text-[#6a6f73]">{c.category}</p>
-                  <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-[#475467]">
+                  <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-1 text-[11px] font-medium text-[#475467]">
                     <span className="inline-flex items-center gap-1 rounded-[4px] border border-[#d1d7dc] bg-white px-2 py-0.5 font-semibold text-[#1c1d1f]">
                       <Star className="h-3 w-3 fill-[#b4690e] text-[#b4690e]" />
                       {ratingVal}

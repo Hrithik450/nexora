@@ -1,31 +1,30 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
-  GraduationCap,
   Star,
   Users,
   X,
-} from 'lucide-react';
-import type { LmsClient } from '@lms/sdk';
-import type { Course } from '@lms/shared';
-import catDataScience from '../assets/cat-data-science.jpg';
-import catGenerativeAi from '../assets/cat-generative-ai.jpg';
-import catItCerts from '../assets/cat-it-certifications.jpg';
-import courseCloud from '../assets/course-cloud.jpg';
-import courseFullstack from '../assets/course-fullstack.jpg';
-import courseMl from '../assets/course-ml.jpg';
-import courseSecurity from '../assets/course-security.jpg';
-import heroBanner1 from '../assets/hero-banner-1.jpg';
-import heroBanner2 from '../assets/hero-banner-2.jpg';
-import { PublicNavbar } from './public-navbar.js';
-import type { InfoPageSlug } from './router.js';
-import { SiteFooter } from './site-footer.js';
-import { Badge } from '../components/badge.js';
-import { Button } from '../components/button.js';
-import { Card } from '../components/card.js';
-import { Skeleton } from '../components/skeleton.js';
+} from "lucide-react";
+import type { LmsClient } from "@lms/sdk";
+import type { Course } from "@lms/shared";
+import catDataScience from "../assets/cat-data-science.jpg";
+import catGenerativeAi from "../assets/cat-generative-ai.jpg";
+import catItCerts from "../assets/cat-it-certifications.jpg";
+import courseCloud from "../assets/course-cloud.jpg";
+import courseFullstack from "../assets/course-fullstack.jpg";
+import courseMl from "../assets/course-ml.jpg";
+import courseSecurity from "../assets/course-security.jpg";
+import heroBanner1 from "../assets/hero-banner-1.jpg";
+import heroBanner2 from "../assets/hero-banner-2.jpg";
+import { PublicNavbar } from "./public-navbar.js";
+import type { InfoPageSlug } from "./router.js";
+import { SiteFooter } from "./site-footer.js";
+import { Badge } from "../components/badge.js";
+import { Button } from "../components/button.js";
+import { Card } from "../components/card.js";
+import { Skeleton } from "../components/skeleton.js";
 
 export interface LandingViewProps {
   api?: LmsClient;
@@ -43,76 +42,76 @@ export interface LandingViewProps {
 
 const HERO_SLIDES = [
   {
-    title: 'Stay ahead with skills that scale your career',
+    title: "Stay ahead with skills that scale your career",
     subtitle:
-      'Stream HD video lectures, explore curated research notes, and learn inside a protected workspace.',
-    cta: 'Get started',
+      "Stream HD video lectures, explore curated research notes, and learn inside a protected workspace.",
+    cta: "Get started",
     image: heroBanner1,
-    imageAlt: 'Isometric 3D frosted glass learning architecture',
+    imageAlt: "Isometric 3D frosted glass learning architecture",
   },
   {
-    title: 'Structured learning for students and teams',
+    title: "Structured learning for students and teams",
     subtitle:
-      'Role-based access for Admins, Instructors, and Students with streaming-only video protection.',
-    cta: 'Log in now',
+      "Role-based access for Admins, Instructors, and Students with streaming-only video protection.",
+    cta: "Log in now",
     image: heroBanner2,
-    imageAlt: 'Protected streaming media glass architecture',
+    imageAlt: "Protected streaming media glass architecture",
   },
 ];
 
 const SKILL_CARDS = [
   {
-    title: 'Generative AI',
-    learners: '1.7M+',
+    title: "Generative AI",
+    learners: "1.7M+",
     image: catGenerativeAi,
   },
   {
-    title: 'IT Certifications',
-    learners: '14M+',
+    title: "IT Certifications",
+    learners: "14M+",
     image: catItCerts,
   },
   {
-    title: 'Data Science',
-    learners: '8.1M+',
+    title: "Data Science",
+    learners: "8.1M+",
     image: catDataScience,
   },
 ];
 
 const POPULAR_COURSES = [
   {
-    title: 'Modern Full-Stack Engineering & Architecture',
-    instructor: 'Lead Engineering Faculty',
-    rating: '4.9',
-    reviews: '12,480',
-    badge: 'Bestseller',
-    tag: 'Web Development',
+    title: "Modern Full-Stack Engineering & Architecture",
+    instructor: "Lead Engineering Faculty",
+    rating: "4.9",
+    reviews: "12,480",
+    badge: "Bestseller",
+    tag: "Web Development",
     image: courseFullstack,
   },
   {
-    title: 'Applied Cryptography & Zero-Trust Systems',
-    instructor: 'Security Systems Lab',
-    rating: '4.8',
-    reviews: '6,310',
-    badge: 'Highest Rated',
-    tag: 'Security & Cloud',
+    title: "Applied Cryptography & Zero-Trust Systems",
+    instructor: "Security Systems Lab",
+    rating: "4.8",
+    reviews: "6,310",
+    badge: "Highest Rated",
+    tag: "Security & Cloud",
     image: courseSecurity,
   },
   {
-    title: 'Data Engineering & Machine Learning Pipelines',
-    instructor: 'Applied AI Guild',
-    rating: '4.9',
-    reviews: '9,140',
-    badge: 'Bestseller',
-    tag: 'Data Science',
+    title: "Data Engineering & Machine Learning Pipelines",
+    instructor: "Applied AI Guild",
+    rating: "4.9",
+    reviews: "9,140",
+    badge: "Bestseller",
+    tag: "Data Science",
     image: courseMl,
   },
   {
-    title: 'Cloud Infrastructure & Kubernetes Mastery',
-    instructor: 'Infrastructure Faculty',
-    rating: '4.7',
-    reviews: '5,820',
-    badge: 'Hot & New',
-    tag: 'IT Certifications',
+    title: "Cloud Infrastructure & Kubernetes Mastery",
+    instructor: "Infrastructure Faculty",
+    rating: "4.7",
+    reviews: "5,820",
+    badge: "Hot & New",
+    tag: "IT Certifications",
     image: courseCloud,
   },
 ];
@@ -121,17 +120,18 @@ const COURSE_COVERS = [courseFullstack, courseSecurity, courseMl, courseCloud];
 
 function coverForCourse(course: Course, index: number): string {
   const cat = course.category.toLowerCase();
-  if (cat.includes('security') || cat.includes('crypto')) return courseSecurity;
-  if (cat.includes('data') || cat.includes('ai') || cat.includes('ml')) return courseMl;
-  if (cat.includes('cloud') || cat.includes('cert')) return courseCloud;
+  if (cat.includes("security") || cat.includes("crypto")) return courseSecurity;
+  if (cat.includes("data") || cat.includes("ai") || cat.includes("ml"))
+    return courseMl;
+  if (cat.includes("cloud") || cat.includes("cert")) return courseCloud;
   return COURSE_COVERS[index % COURSE_COVERS.length];
 }
 
 export function LandingView({
   api,
-  siteName = 'Nexora',
+  siteName = "Nexora",
   isAuthenticated = false,
-  dashboardLabel = 'Dashboard',
+  dashboardLabel = "Dashboard",
   onOpenLogin,
   onOpenRegister,
   onOpenDashboard,
@@ -142,7 +142,7 @@ export function LandingView({
 }: LandingViewProps) {
   const [bannerOpen, setBannerOpen] = useState(true);
   const [slideIdx, setSlideIdx] = useState(0);
-  const [activeTab, setActiveTab] = useState('All');
+  const [activeTab, setActiveTab] = useState("All");
   const [showAllCourses, setShowAllCourses] = useState(false);
   const [courses, setCourses] = useState<Course[]>([]);
   const [loadingCourses, setLoadingCourses] = useState(true);
@@ -172,15 +172,21 @@ export function LandingView({
 
   const slide = HERO_SLIDES[slideIdx];
   const tabs = useMemo(() => {
-    const cats = Array.from(new Set(courses.map((c) => c.category).filter(Boolean)));
-    return ['All', ...cats];
+    const cats = Array.from(
+      new Set(courses.map((c) => c.category).filter(Boolean)),
+    );
+    return ["All", ...cats];
   }, [courses]);
 
   const filteredCourses = useMemo(() => {
-    return courses.filter((c) => activeTab === 'All' || c.category === activeTab);
+    return courses.filter(
+      (c) => activeTab === "All" || c.category === activeTab,
+    );
   }, [courses, activeTab]);
 
-  const visibleCourses = showAllCourses ? filteredCourses : filteredCourses.slice(0, 4);
+  const visibleCourses = showAllCourses
+    ? filteredCourses
+    : filteredCourses.slice(0, 4);
 
   const handleSelectCourse = (courseId: string) => {
     if (isAuthenticated && onOpenCourse) {
@@ -196,15 +202,19 @@ export function LandingView({
       {bannerOpen ? (
         <div className="relative flex items-center justify-center bg-[#b7ece8] px-9 py-1.5 text-center text-xs text-[#1c1d1f]">
           <p>
-            <span className="font-bold">{siteName} Learning</span> |{' '}
+            <span className="font-bold">{siteName} Learning</span> |{" "}
             <button
               type="button"
-              onClick={isAuthenticated && onOpenDashboard ? onOpenDashboard : onOpenRegister}
+              onClick={
+                isAuthenticated && onOpenDashboard
+                  ? onOpenDashboard
+                  : onOpenRegister
+              }
               className="font-bold underline hover:text-[#5022c3] cursor-pointer"
             >
               {isAuthenticated
-                ? 'Welcome back. Open your dashboard to manage or watch your courses.'
-                : 'Create your student account or sign in to access your assigned courses.'}
+                ? "Welcome back. Open your dashboard to manage or watch your courses."
+                : "Create your student account or sign in to access your assigned courses."}
             </button>
           </p>
           <button
@@ -226,11 +236,13 @@ export function LandingView({
         dashboardLabel={dashboardLabel}
         courses={courses}
         showLandingLinks
-        onLogoClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        onLogoClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         onSearch={
           onSearch ??
           (() => {
-            document.getElementById('tracks')?.scrollIntoView({ behavior: 'smooth' });
+            document
+              .getElementById("tracks")
+              ?.scrollIntoView({ behavior: "smooth" });
           })
         }
         onOpenCourse={handleSelectCourse}
@@ -257,11 +269,11 @@ export function LandingView({
             <h1 className="text-2xl font-bold leading-tight tracking-[-0.02em] text-[#1c1d1f] sm:text-[32px]">
               {slide.title}
             </h1>
-            <p className="mt-2.5 text-sm leading-relaxed text-[#2d2f31]">{slide.subtitle}</p>
+            <p className="mt-2.5 text-sm leading-relaxed text-[#2d2f31]">
+              {slide.subtitle}
+            </p>
             <div className="mt-5 flex flex-wrap gap-2.5">
-              <Button
-                onClick={slideIdx === 0 ? onOpenRegister : onOpenLogin}
-              >
+              <Button onClick={slideIdx === 0 ? onOpenRegister : onOpenLogin}>
                 {slide.cta}
               </Button>
             </div>
@@ -270,7 +282,11 @@ export function LandingView({
           {/* Left / Right Carousel Arrows */}
           <button
             type="button"
-            onClick={() => setSlideIdx((i) => (i - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)}
+            onClick={() =>
+              setSlideIdx(
+                (i) => (i - 1 + HERO_SLIDES.length) % HERO_SLIDES.length,
+              )
+            }
             aria-label="Previous slide"
             className="absolute left-3 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#1c1d1f] shadow-md hover:bg-[#f7f9fa] sm:flex cursor-pointer"
           >
@@ -289,14 +305,18 @@ export function LandingView({
 
       <main className="mx-auto max-w-[1340px] space-y-16 px-4 py-12 sm:px-6">
         {/* Asymmetric Skill Cards Section (Matching Udemy Screenshot) */}
-        <section id="skills" className="grid items-center gap-8 lg:grid-cols-12">
+        <section
+          id="skills"
+          className="grid items-center gap-8 lg:grid-cols-12"
+        >
           <div className="space-y-3 lg:col-span-3">
             <h2 className="text-2xl font-bold leading-tight tracking-[-0.02em] text-[#1c1d1f] sm:text-[30px]">
-              Learn <em className="italic font-semibold">essential</em> career and life skills
+              Learn <em className="italic font-semibold">essential</em> career
+              and life skills
             </h2>
             <p className="text-sm leading-relaxed text-[#6a6f73]">
-              {siteName} helps you build in-demand skills fast and advance your career with
-              authenticated courses and protected study materials.
+              {siteName} helps you build in-demand skills fast and advance your
+              career with authenticated courses and protected study materials.
             </p>
           </div>
 
@@ -320,7 +340,9 @@ export function LandingView({
                     <Users className="h-3.5 w-3.5" /> {item.learners}
                   </div>
                   <div className="mt-1.5 flex items-center justify-between gap-2">
-                    <span className="text-base font-bold text-[#1c1d1f]">{item.title}</span>
+                    <span className="text-base font-bold text-[#1c1d1f]">
+                      {item.title}
+                    </span>
                     <ArrowRight className="h-4 w-4 text-[#1c1d1f] transition group-hover:translate-x-1" />
                   </div>
                 </div>
@@ -338,8 +360,8 @@ export function LandingView({
               </h2>
               <p className="text-sm text-[#6a6f73]">
                 {isAuthenticated
-                  ? 'Explore available courses, streaming lectures, and study resources on Nexora.'
-                  : 'Sign in with your account to unlock courses, streaming lectures, and study resources assigned to you.'}
+                  ? "Explore available courses, streaming lectures, and study resources on Nexora."
+                  : "Sign in with your account to unlock courses, streaming lectures, and study resources assigned to you."}
               </p>
             </div>
             {filteredCourses.length > 4 || showAllCourses ? (
@@ -348,7 +370,9 @@ export function LandingView({
                 onClick={() => setShowAllCourses((prev) => !prev)}
                 className="text-sm font-bold text-[#6d28d2] hover:text-[#5022c3] hover:underline cursor-pointer"
               >
-                {showAllCourses ? 'Show less' : `View all (${filteredCourses.length})`}
+                {showAllCourses
+                  ? "Show less"
+                  : `View all (${filteredCourses.length})`}
               </button>
             ) : null}
           </div>
@@ -363,8 +387,8 @@ export function LandingView({
                   onClick={() => setActiveTab(tab)}
                   className={`pb-3 text-sm font-bold transition border-b-2 cursor-pointer ${
                     active
-                      ? 'border-[#1c1d1f] text-[#1c1d1f]'
-                      : 'border-transparent text-[#6a6f73] hover:text-[#1c1d1f]'
+                      ? "border-[#1c1d1f] text-[#1c1d1f]"
+                      : "border-transparent text-[#6a6f73] hover:text-[#1c1d1f]"
                   }`}
                 >
                   {tab}
@@ -396,7 +420,7 @@ export function LandingView({
                 const secs = c.totalDurationSeconds ?? 0;
                 const durationChip =
                   secs >= 3600
-                    ? `${(secs / 3600).toFixed(1).replace(/\.0$/, '')} total hours`
+                    ? `${(secs / 3600).toFixed(1).replace(/\.0$/, "")} total hours`
                     : secs >= 60
                       ? `${Math.round(secs / 60)} mins`
                       : null;
@@ -404,29 +428,37 @@ export function LandingView({
                 const revCount = c.reviewCount ?? 0;
 
                 return (
-                  <Card key={c.id} className="flex flex-col justify-between gap-3 !p-3">
+                  <Card
+                    key={c.id}
+                    className="flex flex-col justify-between gap-3 !p-3"
+                  >
                     <div className="space-y-2.5">
                       <div
                         onClick={() => handleSelectCourse(c.id)}
                         className="group relative aspect-video cursor-pointer overflow-hidden rounded-[6px] border border-[#d1d7dc]/80 bg-[#1c1d1f]"
                       >
                         <img
-                          src={api?.resolveAssetUrl(c.thumbnailUrl) ?? coverForCourse(c, idx)}
+                          src={
+                            api?.resolveAssetUrl(c.thumbnailUrl) ??
+                            coverForCourse(c, idx)
+                          }
                           alt={c.title}
                           className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                         />
                       </div>
-                      <h3 className="line-clamp-2 text-base font-bold leading-snug text-[#1c1d1f]">
+                      <h3 className="line-clamp-2 min-h-[2.75rem] text-base font-bold leading-snug text-[#1c1d1f]">
                         {c.title}
                       </h3>
-                      <p className="line-clamp-1 text-xs text-[#6a6f73]">{c.category}</p>
-                      <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-[#475467]">
+                      <p className="line-clamp-1 text-xs text-[#6a6f73]">
+                        {c.category}
+                      </p>
+                      <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-1 text-[11px] font-medium text-[#475467]">
                         <span className="inline-flex items-center gap-1 rounded-[4px] border border-[#d1d7dc] bg-white px-2 py-0.5 font-semibold text-[#1c1d1f]">
                           <Star className="h-3 w-3 fill-[#b4690e] text-[#b4690e]" />
                           {ratingVal}
                         </span>
                         <span className="rounded-[4px] border border-[#d1d7dc] bg-white px-2 py-0.5">
-                          {revCount} {revCount === 1 ? 'rating' : 'ratings'}
+                          {revCount} {revCount === 1 ? "rating" : "ratings"}
                         </span>
                         {durationChip ? (
                           <span className="rounded-[4px] border border-[#d1d7dc] bg-white px-2 py-0.5">
@@ -437,7 +469,10 @@ export function LandingView({
                     </div>
 
                     <div className="pt-1">
-                      <Button size="sm" onClick={() => handleSelectCourse(c.id)}>
+                      <Button
+                        size="sm"
+                        onClick={() => handleSelectCourse(c.id)}
+                      >
                         View course
                       </Button>
                     </div>
@@ -447,7 +482,6 @@ export function LandingView({
             </div>
           )}
         </section>
-
       </main>
 
       <SiteFooter
@@ -456,16 +490,19 @@ export function LandingView({
         onOpenRegister={onOpenRegister}
         onOpenPage={onOpenPage}
         onSelectTopic={(topic) => {
-          const matchedTab = tabs.find((t) =>
-            topic.toLowerCase().includes(t.toLowerCase()) ||
-            t.toLowerCase().includes(topic.toLowerCase()),
+          const matchedTab = tabs.find(
+            (t) =>
+              topic.toLowerCase().includes(t.toLowerCase()) ||
+              t.toLowerCase().includes(topic.toLowerCase()),
           );
           if (matchedTab) {
             setActiveTab(matchedTab);
           } else {
-            setActiveTab('All');
+            setActiveTab("All");
           }
-          document.getElementById('tracks')?.scrollIntoView({ behavior: 'smooth' });
+          document
+            .getElementById("tracks")
+            ?.scrollIntoView({ behavior: "smooth" });
         }}
       />
     </div>
