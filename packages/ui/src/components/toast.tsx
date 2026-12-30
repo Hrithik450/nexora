@@ -68,7 +68,7 @@ export function ToastViewport() {
           <div
             key={t.id}
             role="status"
-            className={`pointer-events-auto flex items-start justify-between gap-3 rounded-[12px] border px-4 py-3 text-xs font-semibold shadow-lg transition-all duration-200 ${
+            className={`pointer-events-auto flex items-center justify-between gap-3 rounded-[12px] border px-4 py-3 text-xs font-semibold shadow-lg transition-all duration-200 ${
               isSuccess
                 ? 'border-[#abefc6] bg-[#ecfdf3] text-[#067647]'
                 : isError
@@ -76,13 +76,13 @@ export function ToastViewport() {
                   : 'border-[#e4e7ec] bg-white text-[#101828]'
             }`}
           >
-            <div className="flex min-w-0 items-start gap-2.5">
+            <div className="flex min-w-0 items-center gap-2.5">
               {isSuccess ? (
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#12b76a]" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#12b76a]" />
               ) : isError ? (
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#f04438]" />
+                <AlertCircle className="h-4 w-4 shrink-0 text-[#f04438]" />
               ) : (
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#5b3df5]" />
+                <Info className="h-4 w-4 shrink-0 text-[#5b3df5]" />
               )}
               <span className="line-clamp-2 break-words leading-snug">{t.message}</span>
             </div>
