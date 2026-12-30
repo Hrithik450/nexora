@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import type { LmsClient } from "@lms/sdk";
 import type { Course } from "@lms/shared";
+import catCloudComputing from "../assets/cat-cloud-computing.jpg";
 import catDataScience from "../assets/cat-data-science.jpg";
 import catGenerativeAi from "../assets/cat-generative-ai.jpg";
 import catItCerts from "../assets/cat-it-certifications.jpg";
@@ -70,7 +71,7 @@ const SKILL_CARDS = [
     title: "Cloud Computing",
     category: "Cloud Computing",
     fallbackCount: 5,
-    image: courseCloud,
+    image: catCloudComputing,
   },
   {
     title: "Data Science",
