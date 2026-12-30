@@ -330,6 +330,7 @@ export function DocumentViewerModal({ api, material, onClose }: DocumentViewerMo
     <Modal
       open={Boolean(material)}
       onClose={onClose}
+      wide
       title={material.title}
       subtitle={
         isViewOnly
