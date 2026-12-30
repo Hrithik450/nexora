@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
   LayoutDashboard,
@@ -230,6 +230,53 @@ export function LmsAppShell({
       }
     }
   }, [booting, user, route, navigate, webAppUrl, onOpenExternalAuth]);
+
+  const navItemRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [navIndicator, setNavIndicator] = useState<{
+    top: number;
+    height: number;
+    visible: boolean;
+  }>({ top: 0, height: 0, visible: false });
+
+  const activeNavId =
+    user?.role === 'admin'
+      ? route.kind === 'profile'
+        ? 'profile'
+        : route.kind === 'admin' && route.section === 'users'
+          ? 'users'
+          : route.kind === 'admin' && route.section === 'courses'
+            ? 'courses'
+            : route.kind === 'course-create' || route.kind === 'course-manage'
+              ? 'courses'
+              : 'overview'
+      : user?.role === 'teacher'
+        ? route.kind === 'profile'
+          ? 'profile'
+          : (route.kind === 'teacher' && route.section === 'courses') ||
+              route.kind === 'course-create' ||
+              route.kind === 'course-manage'
+            ? 'courses'
+            : 'dashboard'
+        : route.kind === 'profile'
+          ? 'profile'
+          : 'courses';
+
+  useEffect(() => {
+    const updateIndicator = () => {
+      const btn = navItemRefs.current[activeNavId];
+      if (!btn) {
+        setNavIndicator((prev) => (prev.visible ? { ...prev, visible: false } : prev));
+        return;
+      }
+      setNavIndicator({ top: btn.offsetTop, height: btn.offsetHeight, visible: true });
+    };
+    const raf = window.requestAnimationFrame(updateIndicator);
+    window.addEventListener('resize', updateIndicator);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener('resize', updateIndicator);
+    };
+  }, [activeNavId, user?.role, mobileNavOpen]);
 
   const openDashboard = useCallback(() => {
     if (!user) {
@@ -619,20 +666,33 @@ export function LmsAppShell({
             </div>
 
             {/* Sidebar Nav Items */}
-            <nav aria-label="Workspace navigation" className="flex flex-col gap-1.5">
+            <nav aria-label="Workspace navigation" className="relative flex flex-col gap-1.5">
+              {navIndicator.visible ? (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-0 right-0 top-0 rounded-[10px] bg-[#eceb98] shadow-xs transition-all duration-300 ease-out"
+                  style={{
+                    transform: `translateY(${navIndicator.top}px)`,
+                    height: `${navIndicator.height}px`,
+                  }}
+                />
+              ) : null}
               {navLinks.map((item) => {
                 const Icon = item.icon;
                 return (
                   <button
                     key={item.id}
+                    ref={(el) => {
+                      navItemRefs.current[item.id] = el;
+                    }}
                     type="button"
                     onClick={() => {
                       setMobileNavOpen(false);
                       item.onClick();
                     }}
-                    className={`flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-left text-sm font-bold transition cursor-pointer ${
+                    className={`relative z-10 flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-left text-sm font-bold transition-colors duration-200 cursor-pointer ${
                       item.active
-                        ? 'bg-[#eceb98] text-[#1c1d1f] shadow-xs'
+                        ? 'text-[#1c1d1f]'
                         : 'text-white/85 hover:bg-white/12 hover:text-white'
                     }`}
                   >
