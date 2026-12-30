@@ -383,7 +383,7 @@ export function LandingView({
                   : "Sign in with your account to unlock courses, streaming lectures, and study resources assigned to you."}
               </p>
             </div>
-            {filteredCourses.length > 0 ? (
+            {filteredCourses.length > 1 || showAllCourses ? (
               <button
                 type="button"
                 onClick={() => {
