@@ -113,11 +113,11 @@ export function CookieConsent({
               </p>
             </div>
           </div>
-          <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2">
+          <div className="mt-3.5 flex flex-wrap items-end justify-between gap-2">
             <button
               type="button"
               onClick={onOpenSettings}
-              className="text-xs font-semibold text-[#6a6f73] underline-offset-2 hover:text-[#1c1d1f] hover:underline cursor-pointer"
+              className="pb-0.5 text-xs font-semibold leading-none text-[#6a6f73] underline-offset-2 hover:text-[#1c1d1f] hover:underline cursor-pointer"
             >
               Customize
             </button>
