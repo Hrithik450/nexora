@@ -107,6 +107,8 @@ export function PublicNavbar({
           <img
             src={thumbSrc}
             alt={c.title}
+            loading="lazy"
+            decoding="async"
             className="h-10 w-16 shrink-0 rounded-[4px] object-cover"
           />
         ) : (
