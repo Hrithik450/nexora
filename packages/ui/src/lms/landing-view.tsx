@@ -383,10 +383,16 @@ export function LandingView({
                   : "Sign in with your account to unlock courses, streaming lectures, and study resources assigned to you."}
               </p>
             </div>
-            {filteredCourses.length > 4 || showAllCourses ? (
+            {filteredCourses.length > 0 ? (
               <button
                 type="button"
-                onClick={() => setShowAllCourses((prev) => !prev)}
+                onClick={() => {
+                  if (filteredCourses.length > 4 || showAllCourses) {
+                    setShowAllCourses((prev) => !prev);
+                  } else if (onSearch && activeTab !== "All") {
+                    onSearch(activeTab);
+                  }
+                }}
                 className="ml-auto shrink-0 self-end text-sm font-bold text-[#6d28d2] hover:text-[#5022c3] hover:underline cursor-pointer"
               >
                 {showAllCourses
