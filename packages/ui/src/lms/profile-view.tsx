@@ -83,7 +83,7 @@ export function ProfileView({ api, currentUser, onUserUpdated }: ProfileViewProp
   };
 
   return (
-    <div className="flex flex-1 flex-col space-y-8 pb-4 pt-1">
+    <div className="flex flex-1 flex-col space-y-8 pb-0 pt-1">
       <div className="space-y-2">
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#6d28d2]">
           Account
@@ -162,7 +162,7 @@ export function ProfileView({ api, currentUser, onUserUpdated }: ProfileViewProp
             </div>
           </div>
 
-          <div className="flex justify-end border-t border-[#eaecf0] pt-4">
+          <div className="-mb-2 flex justify-end border-t border-[#eaecf0] pt-3">
             <Button type="submit" disabled={!isDirty || saving}>
               <Check className="h-4 w-4" />
               {saving ? 'Saving...' : 'Save Changes'}

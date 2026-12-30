@@ -711,9 +711,18 @@ export function CourseDetailView({
             <div className="space-y-3">
               <h2 className="text-lg font-bold text-[#1c1d1f]">Your instructor</h2>
               <Card className="flex items-start gap-4 p-5">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#1c1d1f] text-sm font-bold text-white">
-                  {primaryInstructor.slice(0, 2).toUpperCase()}
-                </div>
+                {course.teachers[0]?.avatarUrl ? (
+                  <img
+                    src={course.teachers[0].avatarUrl}
+                    alt={primaryInstructor}
+                    referrerPolicy="no-referrer"
+                    className="h-12 w-12 shrink-0 rounded-full border border-[#e4e7ec] object-cover"
+                  />
+                ) : (
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#1c1d1f] text-sm font-bold text-white">
+                    {primaryInstructor.slice(0, 2).toUpperCase()}
+                  </div>
+                )}
                 <div className="space-y-1">
                   <p className="text-base font-bold text-[#1c1d1f]">{primaryInstructor}</p>
                   <p className="text-xs leading-relaxed text-[#6a6f73]">
