@@ -1,14 +1,12 @@
 import { useState } from 'react';
-import { Globe } from 'lucide-react';
 import { BrandLogo } from './brand-mark.js';
+import { CookieConsent } from './cookie-consent.js';
 import type { InfoPageSlug } from './router.js';
 
 interface FooterGroup {
   heading: string;
   links: string[];
 }
-
-const LANGUAGES = ['English', 'Español', 'Français', 'Deutsch', 'हिन्दी'] as const;
 
 export interface SiteFooterProps {
   siteName?: string;
@@ -25,8 +23,7 @@ export function SiteFooter({
   onSelectTopic,
   onOpenPage,
 }: SiteFooterProps) {
-  const [languageIdx, setLanguageIdx] = useState(0);
-  const [cookieMessage, setCookieMessage] = useState<string | null>(null);
+  const [cookieSettingsOpen, setCookieSettingsOpen] = useState(false);
 
   const corporateColumns: FooterGroup[] = [
     {
@@ -110,37 +107,24 @@ export function SiteFooter({
               </span>
             </div>
 
-            <div className="flex w-full flex-wrap items-center justify-between gap-4 sm:w-auto sm:justify-end sm:gap-6">
+            <div className="flex w-full flex-wrap items-center justify-end gap-4 sm:w-auto sm:gap-6">
               <button
                 type="button"
-                onClick={() =>
-                  setCookieMessage((prev) =>
-                    prev ? null : 'Strict session cookies enabled for protected media playback.',
-                  )
-                }
+                onClick={() => setCookieSettingsOpen(true)}
                 className="text-xs text-[#d1d7dc] hover:text-white hover:underline cursor-pointer"
               >
                 Cookie settings
               </button>
-
-              <button
-                type="button"
-                onClick={() => setLanguageIdx((i) => (i + 1) % LANGUAGES.length)}
-                className="inline-flex min-h-[40px] items-center gap-2 border border-white/70 px-4 py-1.5 text-xs font-bold text-white transition hover:bg-white/10 cursor-pointer"
-                aria-label={`Change language, current language ${LANGUAGES[languageIdx]}`}
-              >
-                <Globe className="h-4 w-4" />
-                <span>{LANGUAGES[languageIdx]}</span>
-              </button>
             </div>
           </div>
-          {cookieMessage ? (
-            <div className="mx-auto max-w-[1340px] px-4 pb-4 sm:px-6">
-              <p className="text-xs text-[#c0c4fc]">{cookieMessage}</p>
-            </div>
-          ) : null}
         </div>
       </div>
+
+      <CookieConsent
+        settingsOpen={cookieSettingsOpen}
+        onOpenSettings={() => setCookieSettingsOpen(true)}
+        onCloseSettings={() => setCookieSettingsOpen(false)}
+      />
     </footer>
   );
 }
