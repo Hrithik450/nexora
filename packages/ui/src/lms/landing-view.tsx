@@ -493,7 +493,7 @@ export function LandingView({
                       </div>
                     </div>
 
-                    <div className="pt-1">
+                    <div className="flex justify-end pt-1">
                       <Button
                         size="sm"
                         onClick={() => handleSelectCourse(c.id)}
