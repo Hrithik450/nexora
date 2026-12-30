@@ -373,12 +373,15 @@ export function CourseDetailView({
         : `${videoMaterials.length} on-demand ${videoMaterials.length === 1 ? 'video' : 'videos'}`;
   const resourceMaterials = course.materials.filter((m) => m.kind !== 'video');
   const downloadableCount = resourceMaterials.filter((m) => m.downloadEnabled).length;
+  const totalReviewCount = course.reviewCount ?? course.reviews.length;
   const avgRating =
-    course.reviews.length > 0
-      ? (
-          course.reviews.reduce((sum, r) => sum + r.rating, 0) / course.reviews.length
-        ).toFixed(1)
-      : '0.0';
+    course.averageRating !== undefined && totalReviewCount > 0
+      ? course.averageRating.toFixed(1)
+      : course.reviews.length > 0
+        ? (
+            course.reviews.reduce((sum, r) => sum + r.rating, 0) / course.reviews.length
+          ).toFixed(1)
+        : '0.0';
   const primaryInstructor = course.teachers[0]?.name ?? 'Nexora Faculty';
   const outcomes =
     course.learningOutcomes.length > 0
@@ -557,7 +560,7 @@ export function CourseDetailView({
                   {avgRating} <Star className="h-3.5 w-3.5 fill-[#b4690e]" />
                 </span>
                 <span className="text-[#6a6f73]">
-                  ({course.reviews.length} ratings) · {course.studentCount ?? 0} students
+                  ({totalReviewCount.toLocaleString()} ratings) · {course.studentCount ?? 0} students
                 </span>
               </div>
 
@@ -728,7 +731,9 @@ export function CourseDetailView({
                 <div className="flex flex-col justify-center">
                   <p className="text-4xl font-bold text-[#b4690e]">{avgRating}</p>
                   <p className="text-xs font-bold text-[#b4690e]">Course rating</p>
-                  <p className="mt-1 text-xs text-[#6a6f73]">{course.reviews.length} reviews</p>
+                  <p className="mt-1 text-xs text-[#6a6f73]">
+                    {totalReviewCount.toLocaleString()} reviews
+                  </p>
                 </div>
                 <div className="space-y-1.5">
                   {ratingCounts.map((row) => (

@@ -90,6 +90,26 @@ export function toCourse(
   };
 }
 
+/**
+ * Combines seeded baseline ratings with live student reviews into a weighted average.
+ */
+export function computeCourseRating(
+  baseRating: number,
+  baseReviewCount: number,
+  realAvgRating: number,
+  realReviewCount: number,
+): { averageRating: number; reviewCount: number } {
+  const totalCount = baseReviewCount + realReviewCount;
+  if (totalCount <= 0) {
+    return { averageRating: 0, reviewCount: 0 };
+  }
+  const weightedSum = baseRating * baseReviewCount + realAvgRating * realReviewCount;
+  return {
+    averageRating: Number((weightedSum / totalCount).toFixed(1)),
+    reviewCount: totalCount,
+  };
+}
+
 export function toSection(row: SectionRow): CourseSection {
   return {
     id: row.id,

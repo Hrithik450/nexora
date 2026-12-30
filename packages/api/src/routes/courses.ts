@@ -25,6 +25,7 @@ import {
 import { canAccessCourse, canManageCourse, invalidateCourseAccessCache } from '../lib/access.js';
 import { MemoryCache } from '../lib/cache.js';
 import {
+  computeCourseRating,
   parseJsonBody,
   requireUuidParam,
   toCourse,
@@ -137,8 +138,12 @@ coursesRouter.get('/public', async (c) => {
         studentCount: sMap.get(r.id) ?? 0,
         materialCount: mMap.get(r.id) ?? 0,
         totalDurationSeconds: dMap.get(r.id) ?? 0,
-        averageRating: rev ? Number(rev.avgRating.toFixed(1)) : 0,
-        reviewCount: rev?.reviewCount ?? 0,
+        ...computeCourseRating(
+          r.baseRating,
+          r.baseReviewCount,
+          rev?.avgRating ?? 0,
+          rev?.reviewCount ?? 0,
+        ),
       });
     }),
   };
@@ -409,12 +414,24 @@ coursesRouter.get('/:id', async (c) => {
       .orderBy(desc(courseReviews.createdAt)),
   ]);
 
+  const realReviewCount = reviewRows.length;
+  const realAvgRating =
+    realReviewCount > 0
+      ? reviewRows.reduce((sum, r) => sum + r.review.rating, 0) / realReviewCount
+      : 0;
+
   return c.json({
     course: {
       ...toCourse(course, {
         teacherCount: teacherRows.length,
         studentCount: studentRows.length,
         materialCount: materialRows.length,
+        ...computeCourseRating(
+          course.baseRating,
+          course.baseReviewCount,
+          realAvgRating,
+          realReviewCount,
+        ),
       }),
       isEnrolled: allowed,
       teachers: teacherRows.map((r) => toUserSummary(r.user)),
