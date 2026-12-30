@@ -64,7 +64,7 @@ const SKILL_CARDS = [
     title: "Engineering",
     category: "Engineering",
     fallbackCount: 17,
-    image: courseFullstack,
+    image: catGenerativeAi,
   },
   {
     title: "Cloud Computing",
