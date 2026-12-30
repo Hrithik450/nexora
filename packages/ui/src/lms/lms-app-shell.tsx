@@ -662,7 +662,7 @@ export function LmsAppShell({
         </aside>
 
         {/* MAIN RIGHT CONTENT WORKSPACE */}
-        <div className="flex min-w-0 flex-1 flex-col gap-4 px-4 py-3.5 sm:gap-5 sm:p-6 lg:px-8 lg:py-6">
+        <div className="flex min-w-0 flex-1 flex-col gap-4 px-4 pt-3.5 pb-4 sm:gap-5 sm:px-6 sm:pt-6 sm:pb-4 lg:px-8 lg:pt-6 lg:pb-4">
           {/* MOBILE HAMBURGER TRIGGER */}
           <div className="flex items-center justify-start lg:hidden">
             <button

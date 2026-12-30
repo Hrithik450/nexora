@@ -262,12 +262,16 @@ export function CourseCreateView({ api, onCancel, onCreated }: CourseCreateViewP
           Publish course immediately (visible to assigned students)
         </label>
 
-        <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-[#eaecf0] pt-4">
-          <Button variant="secondary" onClick={onCancel} disabled={submitting}>
+        <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-[#eaecf0] pt-3">
+          <Button size="sm" variant="secondary" onClick={onCancel} disabled={submitting}>
             Cancel
           </Button>
-          <Button type="submit" disabled={submitting || !title.trim() || !thumbnailFile}>
-            <Check className="h-4 w-4" />
+          <Button
+            type="submit"
+            size="sm"
+            disabled={submitting || !title.trim() || !thumbnailFile}
+          >
+            <Check className="h-3.5 w-3.5" />
             {submitting ? 'Creating...' : 'Create Course'}
           </Button>
         </div>

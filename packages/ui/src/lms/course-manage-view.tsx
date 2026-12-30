@@ -1671,16 +1671,18 @@ export function CourseManageView({
               Course is active and visible to assigned students
             </label>
             {canManageCourse ? (
-              <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-[#eaecf0] pt-4">
+              <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-[#eaecf0] pt-3">
                 <Button
                   type="button"
+                  size="sm"
                   variant="danger"
                   onClick={() => setConfirmDeleteCourse(true)}
                 >
-                  <Trash2 className="h-4 w-4" /> Delete Course
+                  <Trash2 className="h-3.5 w-3.5" /> Delete Course
                 </Button>
                 <Button
                   type="submit"
+                  size="sm"
                   disabled={
                     savingCourse ||
                     !editTitle.trim() ||

@@ -484,7 +484,7 @@ export function AdminDashboard({
             </div>
 
             {userTotalPages > 1 || userTotal > 0 ? (
-              <div className="mt-auto flex items-center justify-end gap-2 border-t border-[#eaecf0] pt-4 text-xs text-[#667085]">
+              <div className="mt-auto flex items-center justify-end gap-2 border-t border-[#eaecf0] pt-3 text-xs text-[#667085]">
                 <Button
                   size="sm"
                   variant="secondary"
@@ -626,7 +626,7 @@ export function AdminDashboard({
               </div>
 
             {courseTotalPages > 1 || courseTotal > 0 ? (
-              <div className="mt-auto flex items-center justify-end gap-2 border-t border-[#eaecf0] pt-4 text-xs text-[#667085]">
+              <div className="mt-auto flex items-center justify-end gap-2 border-t border-[#eaecf0] pt-3 text-xs text-[#667085]">
                 <Button
                   size="sm"
                   variant="secondary"

@@ -162,9 +162,9 @@ export function ProfileView({ api, currentUser, onUserUpdated }: ProfileViewProp
             </div>
           </div>
 
-          <div className="-mb-2 flex justify-end border-t border-[#eaecf0] pt-3">
-            <Button type="submit" disabled={!isDirty || saving}>
-              <Check className="h-4 w-4" />
+          <div className="mt-auto flex justify-end border-t border-[#eaecf0] pt-3">
+            <Button type="submit" size="sm" disabled={!isDirty || saving}>
+              <Check className="h-3.5 w-3.5" />
               {saving ? 'Saving...' : 'Save Changes'}
             </Button>
           </div>

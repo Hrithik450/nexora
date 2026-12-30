@@ -18,7 +18,7 @@ export function Button({
       type={type}
       className={cn(
         'inline-flex items-center justify-center gap-2 rounded-[6px] border font-semibold transition disabled:pointer-events-none disabled:opacity-50 cursor-pointer whitespace-nowrap',
-        size === 'sm' ? 'px-3.5 py-2 text-xs' : 'px-4.5 py-2.5 text-sm',
+        size === 'sm' ? 'h-9 px-3.5 text-xs' : 'px-4.5 py-2.5 text-sm',
         variant === 'primary' && 'border-transparent bg-[#6d28d2] text-white hover:bg-[#5022c3]',
         variant === 'secondary' &&
           'bg-white text-[#2d2f31] hover:bg-[#f7f9fa] border-[#2d2f31]',
