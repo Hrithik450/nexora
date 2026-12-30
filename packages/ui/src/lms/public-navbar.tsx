@@ -345,13 +345,25 @@ export function PublicNavbar({
               <>
                 <a
                   href="#skills"
-                  className="hidden text-sm font-medium text-[#2d2f31] hover:text-[#6d28d2] lg:inline"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document
+                      .getElementById('skills')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
+                  className="hidden text-sm font-medium text-[#2d2f31] transition-colors hover:text-[#6d28d2] lg:inline"
                 >
                   Explore
                 </a>
                 <a
                   href="#tracks"
-                  className="hidden text-sm font-medium text-[#2d2f31] hover:text-[#6d28d2] lg:inline"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document
+                      .getElementById('tracks')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
+                  className="hidden text-sm font-medium text-[#2d2f31] transition-colors hover:text-[#6d28d2] lg:inline"
                 >
                   Tracks
                 </a>

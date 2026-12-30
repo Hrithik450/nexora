@@ -61,18 +61,21 @@ const HERO_SLIDES = [
 
 const SKILL_CARDS = [
   {
-    title: "Generative AI",
-    learners: "1.7M+",
-    image: catGenerativeAi,
+    title: "Engineering",
+    category: "Engineering",
+    fallbackCount: 17,
+    image: courseFullstack,
   },
   {
-    title: "IT Certifications",
-    learners: "14M+",
-    image: catItCerts,
+    title: "Cloud Computing",
+    category: "Cloud Computing",
+    fallbackCount: 5,
+    image: courseCloud,
   },
   {
     title: "Data Science",
-    learners: "8.1M+",
+    category: "Data Science",
+    fallbackCount: 6,
     image: catDataScience,
   },
 ];
@@ -307,7 +310,7 @@ export function LandingView({
         {/* Asymmetric Skill Cards Section (Matching Udemy Screenshot) */}
         <section
           id="skills"
-          className="grid items-center gap-8 lg:grid-cols-12"
+          className="grid scroll-mt-24 items-center gap-8 lg:grid-cols-12"
         >
           <div className="space-y-3 lg:col-span-3">
             <h2 className="text-2xl font-bold leading-tight tracking-[-0.02em] text-[#1c1d1f] sm:text-[30px]">
@@ -321,38 +324,53 @@ export function LandingView({
           </div>
 
           <div className="grid gap-5 sm:grid-cols-3 lg:col-span-9">
-            {SKILL_CARDS.map((item) => (
-              <button
-                key={item.title}
-                type="button"
-                onClick={onOpenLogin}
-                className="group relative overflow-hidden rounded-[12px] border border-[#d1d7dc] bg-[#f7f9fa] text-left transition hover:shadow-lg cursor-pointer"
-              >
-                <div className="aspect-[4/4.3] w-full overflow-hidden">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                  />
-                </div>
-                <div className="mx-3 -mt-14 mb-3 relative z-10 rounded-[10px] border border-[#d1d7dc]/70 bg-white p-4 shadow-sm">
-                  <div className="flex items-center gap-1.5 text-xs font-medium text-[#6a6f73]">
-                    <Users className="h-3.5 w-3.5" /> {item.learners}
+            {SKILL_CARDS.map((item) => {
+              const liveCount = courses.filter(
+                (c) => c.category.toLowerCase() === item.category.toLowerCase(),
+              ).length;
+              const courseCount = liveCount > 0 ? liveCount : item.fallbackCount;
+              return (
+                <button
+                  key={item.title}
+                  type="button"
+                  onClick={() => {
+                    if (onSearch) {
+                      onSearch(item.category);
+                    } else {
+                      setActiveCategory(item.category);
+                      document
+                        .getElementById("tracks")
+                        ?.scrollIntoView({ behavior: "smooth" });
+                    }
+                  }}
+                  className="group relative overflow-hidden rounded-[12px] border border-[#d1d7dc] bg-[#f7f9fa] text-left transition hover:shadow-lg cursor-pointer"
+                >
+                  <div className="aspect-[4/4.3] w-full overflow-hidden">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                    />
                   </div>
-                  <div className="mt-1.5 flex items-center justify-between gap-2">
-                    <span className="text-base font-bold text-[#1c1d1f]">
-                      {item.title}
-                    </span>
-                    <ArrowRight className="h-4 w-4 text-[#1c1d1f] transition group-hover:translate-x-1" />
+                  <div className="mx-3 -mt-14 mb-3 relative z-10 rounded-[10px] border border-[#d1d7dc]/70 bg-white p-4 shadow-sm">
+                    <div className="flex items-center gap-1.5 text-xs font-medium text-[#6a6f73]">
+                      <Users className="h-3.5 w-3.5" /> {courseCount} courses
+                    </div>
+                    <div className="mt-1.5 flex items-center justify-between gap-2">
+                      <span className="text-base font-bold text-[#1c1d1f]">
+                        {item.title}
+                      </span>
+                      <ArrowRight className="h-4 w-4 text-[#1c1d1f] transition group-hover:translate-x-1" />
+                    </div>
                   </div>
-                </div>
-              </button>
-            ))}
+                </button>
+              );
+            })}
           </div>
         </section>
 
         {/* Tabbed Course Preview */}
-        <section id="tracks" className="space-y-6">
+        <section id="tracks" className="scroll-mt-24 space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="space-y-1">
               <h2 className="text-2xl font-bold tracking-[-0.02em] text-[#1c1d1f] sm:text-3xl">
