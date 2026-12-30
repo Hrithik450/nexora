@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
   ChevronLeft,
@@ -150,6 +150,22 @@ export function LandingView({
   const [showAllCourses, setShowAllCourses] = useState(false);
   const [courses, setCourses] = useState<Course[]>([]);
   const [loadingCourses, setLoadingCourses] = useState(true);
+  const tabBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [tabIndicator, setTabIndicator] = useState<{ left: number; width: number }>({
+    left: 0,
+    width: 0,
+  });
+
+  useEffect(() => {
+    const updateIndicator = () => {
+      const btn = tabBtnRefs.current[activeTab];
+      if (!btn) return;
+      setTabIndicator({ left: btn.offsetLeft, width: btn.offsetWidth });
+    };
+    updateIndicator();
+    window.addEventListener("resize", updateIndicator);
+    return () => window.removeEventListener("resize", updateIndicator);
+  }, [activeTab, courses]);
 
   useEffect(() => {
     if (!api) {
@@ -402,24 +418,42 @@ export function LandingView({
             ) : null}
           </div>
 
-          <div className="flex flex-nowrap items-center gap-6 overflow-x-auto border-b border-[#d1d7dc] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+          <div className="relative flex flex-nowrap items-center gap-6 overflow-x-auto border-b border-[#d1d7dc] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
             {tabs.map((tab) => {
               const active = activeTab === tab;
               return (
                 <button
                   key={tab}
+                  ref={(el) => {
+                    tabBtnRefs.current[tab] = el;
+                  }}
                   type="button"
-                  onClick={() => setActiveTab(tab)}
-                  className={`shrink-0 whitespace-nowrap pb-3 text-sm font-bold transition border-b-2 cursor-pointer ${
+                  onClick={(e) => {
+                    setActiveTab(tab);
+                    e.currentTarget.scrollIntoView({
+                      behavior: "smooth",
+                      inline: "center",
+                      block: "nearest",
+                    });
+                  }}
+                  className={`shrink-0 whitespace-nowrap pb-3 text-sm font-bold transition-colors duration-200 cursor-pointer ${
                     active
-                      ? "border-[#1c1d1f] text-[#1c1d1f]"
-                      : "border-transparent text-[#6a6f73] hover:text-[#1c1d1f]"
+                      ? "text-[#1c1d1f]"
+                      : "text-[#6a6f73] hover:text-[#1c1d1f]"
                   }`}
                 >
                   {tab}
                 </button>
               );
             })}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-0 left-0 h-[2px] bg-[#1c1d1f] transition-all duration-300 ease-out"
+              style={{
+                transform: `translateX(${tabIndicator.left}px)`,
+                width: `${tabIndicator.width}px`,
+              }}
+            />
           </div>
 
           {loadingCourses ? (
