@@ -129,6 +129,7 @@ export function CourseManageView({
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
+  const [teacherSearch, setTeacherSearch] = useState('');
   const [studentSearch, setStudentSearch] = useState('');
   const [collapsedSections, setCollapsedSections] = useState<Set<string>>(new Set());
 
@@ -348,6 +349,13 @@ export function CourseManageView({
 
     return groups;
   }, [course]);
+
+  const filteredTeachers = useMemo(() => {
+    const q = teacherSearch.trim().toLowerCase();
+    return (course?.teachers ?? []).filter(
+      (t) => !q || t.name.toLowerCase().includes(q) || t.email.toLowerCase().includes(q),
+    );
+  }, [course?.teachers, teacherSearch]);
 
   const filteredStudents = useMemo(() => {
     const q = studentSearch.trim().toLowerCase();
@@ -983,14 +991,48 @@ export function CourseManageView({
       {activeTab === 'people' ? (
         <div className="space-y-5">
           {/* Assigned Instructors (In-place management) */}
-          <div className="rounded-[8px] border border-[#eef0f6] bg-white p-5 shadow-[0_2px_10px_rgba(16,24,40,0.03)]">
+          <div className="rounded-[8px] border border-[#eef0f6] bg-white px-5 py-3.5 shadow-[0_2px_10px_rgba(16,24,40,0.03)]">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-bold text-[#101828]">
                 Assigned Instructors ({manageTeachersOpen ? draftTeachers.length : course.teachers.length})
               </h3>
-              {canManageCourse ? (
-                manageTeachersOpen ? (
-                  <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                {!manageTeachersOpen ? (
+                  <div className="relative w-40 sm:w-48">
+                    <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#98a2b3]" />
+                    <input
+                      type="search"
+                      value={teacherSearch}
+                      onChange={(e) => setTeacherSearch(e.target.value)}
+                      placeholder="Search"
+                      className="h-9 w-full rounded-[8px] border border-[#e4e7ec] bg-[#f9fafb] pl-8 pr-2.5 text-xs text-[#101828] placeholder:text-[#98a2b3] focus:border-[#5b3df5] focus:bg-white focus:outline-none"
+                    />
+                  </div>
+                ) : null}
+                {canManageCourse ? (
+                  manageTeachersOpen ? (
+                    <>
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        onClick={() => {
+                          setDraftTeachers(course.teachers);
+                          setTeacherQuery('');
+                          setTeacherResults([]);
+                          setManageTeachersOpen(false);
+                        }}
+                      >
+                        Cancel
+                      </Button>
+                      <Button
+                        size="sm"
+                        onClick={() => void handleSaveAssignments('teachers')}
+                        disabled={savingAssign}
+                      >
+                        {savingAssign ? 'Saving...' : 'Save instructors'}
+                      </Button>
+                    </>
+                  ) : (
                     <Button
                       size="sm"
                       variant="secondary"
@@ -998,34 +1040,14 @@ export function CourseManageView({
                         setDraftTeachers(course.teachers);
                         setTeacherQuery('');
                         setTeacherResults([]);
-                        setManageTeachersOpen(false);
+                        setManageTeachersOpen(true);
                       }}
                     >
-                      Cancel
+                      Manage
                     </Button>
-                    <Button
-                      size="sm"
-                      onClick={() => void handleSaveAssignments('teachers')}
-                      disabled={savingAssign}
-                    >
-                      {savingAssign ? 'Saving...' : 'Save instructors'}
-                    </Button>
-                  </div>
-                ) : (
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    onClick={() => {
-                      setDraftTeachers(course.teachers);
-                      setTeacherQuery('');
-                      setTeacherResults([]);
-                      setManageTeachersOpen(true);
-                    }}
-                  >
-                    Manage
-                  </Button>
-                )
-              ) : null}
+                  )
+                ) : null}
+              </div>
             </div>
 
             {manageTeachersOpen && canManageCourse ? (
@@ -1126,11 +1148,15 @@ export function CourseManageView({
                 )}
               </div>
             ) : course.teachers.length === 0 ? (
-              <p className="mt-4 text-xs text-[#667085]">No instructors assigned yet.</p>
+              <p className="mt-2.5 text-xs text-[#667085]">No instructors assigned yet.</p>
+            ) : filteredTeachers.length === 0 ? (
+              <p className="mt-2.5 text-xs text-[#667085]">
+                No instructors matching &ldquo;{teacherSearch.trim()}&rdquo;.
+              </p>
             ) : (
-              <div className="mt-4 divide-y divide-[#eaecf0]">
-                {course.teachers.map((t) => (
-                  <div key={t.id} className="flex items-center justify-between py-2.5 text-xs">
+              <div className="mt-2.5 divide-y divide-[#eaecf0]">
+                {filteredTeachers.map((t) => (
+                  <div key={t.id} className="flex items-center justify-between py-2 text-xs">
                     <div className="flex min-w-0 items-center gap-2.5">
                       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#ede9fe] text-[11px] font-bold text-[#5b3df5]">
                         {getInitials(t.name)}
@@ -1147,7 +1173,7 @@ export function CourseManageView({
           </div>
 
           {/* Enrolled Students (In-place management) */}
-          <div className="rounded-[8px] border border-[#eef0f6] bg-white p-5 shadow-[0_2px_10px_rgba(16,24,40,0.03)]">
+          <div className="rounded-[8px] border border-[#eef0f6] bg-white px-5 py-3.5 shadow-[0_2px_10px_rgba(16,24,40,0.03)]">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-bold text-[#101828]">
                 Enrolled Students ({manageStudentsOpen ? draftStudents.length : course.students.length})
@@ -1160,8 +1186,8 @@ export function CourseManageView({
                       type="search"
                       value={studentSearch}
                       onChange={(e) => setStudentSearch(e.target.value)}
-                      placeholder="Filter enrolled"
-                      className="h-8 w-full rounded-[8px] border border-[#e4e7ec] bg-[#f9fafb] pl-8 pr-2.5 text-xs text-[#101828] placeholder:text-[#98a2b3] focus:border-[#5b3df5] focus:bg-white focus:outline-none"
+                      placeholder="Search"
+                      className="h-9 w-full rounded-[8px] border border-[#e4e7ec] bg-[#f9fafb] pl-8 pr-2.5 text-xs text-[#101828] placeholder:text-[#98a2b3] focus:border-[#5b3df5] focus:bg-white focus:outline-none"
                     />
                   </div>
                 ) : null}
@@ -1304,11 +1330,11 @@ export function CourseManageView({
                 )}
               </div>
             ) : course.students.length === 0 ? (
-              <p className="mt-4 text-xs text-[#667085]">No students enrolled yet.</p>
+              <p className="mt-2.5 text-xs text-[#667085]">No students enrolled yet.</p>
             ) : (
-              <div className="mt-4 divide-y divide-[#eaecf0]">
+              <div className="mt-2.5 divide-y divide-[#eaecf0]">
                 {filteredStudents.map((s) => (
-                  <div key={s.id} className="flex items-center justify-between py-2.5 text-xs">
+                  <div key={s.id} className="flex items-center justify-between py-2 text-xs">
                     <div className="flex items-center gap-2.5">
                       <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f2f4f7] text-[11px] font-bold text-[#344054]">
                         {getInitials(s.name)}
