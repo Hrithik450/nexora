@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Cookie, ShieldCheck, X } from 'lucide-react';
+import { Cookie, X } from 'lucide-react';
 import { Button } from '../components/button.js';
 import { toast } from '../components/toast.js';
 
@@ -168,8 +168,7 @@ export function CookieConsent({
             <div className="my-4 space-y-3">
               <div className="flex items-start justify-between gap-3 rounded-[8px] border border-[#eaecf0] bg-[#f9fafb] p-3">
                 <div className="space-y-0.5">
-                  <p className="flex items-center gap-1.5 text-xs font-bold text-[#1c1d1f]">
-                    <ShieldCheck className="h-3.5 w-3.5 text-[#15803d]" />
+                  <p className="text-xs font-bold text-[#1c1d1f]">
                     Strictly Necessary Cookies
                   </p>
                   <p className="text-[11px] leading-relaxed text-[#6a6f73]">
