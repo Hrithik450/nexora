@@ -273,22 +273,24 @@ export function InfoPageView({
               <BrandLogo siteName={siteName} />
             </button>
           </div>
-          <div className="flex items-center gap-2.5">
-            {isAuthenticated && onOpenDashboard ? (
-              <Button size="sm" onClick={onOpenDashboard}>
-                Dashboard
+          {isAuthenticated ? (
+            slug === 'terms' || slug === 'privacy' || !onOpenDashboard ? null : (
+              <div className="flex items-center gap-2.5">
+                <Button size="sm" onClick={onOpenDashboard}>
+                  Dashboard
+                </Button>
+              </div>
+            )
+          ) : (
+            <div className="flex items-center gap-2.5">
+              <Button size="sm" variant="secondary" onClick={onOpenLogin}>
+                Log in
               </Button>
-            ) : (
-              <>
-                <Button size="sm" variant="secondary" onClick={onOpenLogin}>
-                  Log in
-                </Button>
-                <Button size="sm" onClick={onOpenRegister}>
-                  Sign up
-                </Button>
-              </>
-            )}
-          </div>
+              <Button size="sm" onClick={onOpenRegister}>
+                Sign up
+              </Button>
+            </div>
+          )}
         </div>
       </header>
 
