@@ -552,9 +552,6 @@ export function CourseDetailView({
                 </p>
               ) : null}
 
-              {/* Mobile "This course includes" after description */}
-              <div className="pt-1 lg:hidden">{courseIncludesBlock}</div>
-
               <div className="flex flex-wrap items-center gap-3 text-xs">
                 <span className="inline-flex items-center gap-1 font-bold text-[#b4690e]">
                   {avgRating} <Star className="h-3.5 w-3.5 fill-[#b4690e]" />
@@ -572,6 +569,9 @@ export function CourseDetailView({
                   <Globe className="h-3.5 w-3.5" /> {course.language}
                 </span>
               </div>
+
+              {/* Mobile "This course includes" after instructor & language */}
+              <div className="pt-1 lg:hidden">{courseIncludesBlock}</div>
             </div>
 
             {/* What you will learn */}
