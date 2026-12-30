@@ -751,7 +751,7 @@ export function LessonPlayerView({
                     <p className="text-sm font-bold text-[#5b3df5]">
                       {course.teachers.map((t) => t.name).join(', ')}
                     </p>
-                    <p className="text-xs text-[#6a6f73]">{course.category} Instructor</p>
+                    <p className="text-xs text-[#6a6f73]">Software Architect</p>
                   </div>
                 </div>
                 {course.instructorBio ? (
