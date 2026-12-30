@@ -337,7 +337,7 @@ export function LandingView({
                     if (onSearch) {
                       onSearch(item.category);
                     } else {
-                      setActiveCategory(item.category);
+                      setActiveTab(item.category);
                       document
                         .getElementById("tracks")
                         ?.scrollIntoView({ behavior: "smooth" });
