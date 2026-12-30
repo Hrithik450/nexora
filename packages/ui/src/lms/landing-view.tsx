@@ -387,7 +387,7 @@ export function LandingView({
               <button
                 type="button"
                 onClick={() => setShowAllCourses((prev) => !prev)}
-                className="text-sm font-bold text-[#6d28d2] hover:text-[#5022c3] hover:underline cursor-pointer"
+                className="ml-auto shrink-0 self-end text-sm font-bold text-[#6d28d2] hover:text-[#5022c3] hover:underline cursor-pointer"
               >
                 {showAllCourses
                   ? "Show less"
@@ -396,7 +396,7 @@ export function LandingView({
             ) : null}
           </div>
 
-          <div className="flex flex-wrap gap-6 border-b border-[#d1d7dc]">
+          <div className="flex flex-nowrap items-center gap-6 overflow-x-auto border-b border-[#d1d7dc] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
             {tabs.map((tab) => {
               const active = activeTab === tab;
               return (
@@ -404,7 +404,7 @@ export function LandingView({
                   key={tab}
                   type="button"
                   onClick={() => setActiveTab(tab)}
-                  className={`pb-3 text-sm font-bold transition border-b-2 cursor-pointer ${
+                  className={`shrink-0 whitespace-nowrap pb-3 text-sm font-bold transition border-b-2 cursor-pointer ${
                     active
                       ? "border-[#1c1d1f] text-[#1c1d1f]"
                       : "border-transparent text-[#6a6f73] hover:text-[#1c1d1f]"
