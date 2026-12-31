@@ -173,21 +173,19 @@ export function CourseSearchView({
   onLogout,
 }: CourseSearchViewProps) {
   const [courses, setCourses] = useState<Course[]>([]);
-  const [allCategories, setAllCategories] = useState<string[]>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const pageSize = 12;
   const [loading, setLoading] = useState(true);
 
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedLevel, setSelectedLevel] = useState<string>('all');
   const [selectedLanguage, setSelectedLanguage] = useState<string>('all');
   const [sortBy, setSortBy] = useState<SortOption>('relevant');
 
   useEffect(() => {
     setPage(1);
-  }, [initialQuery, selectedCategory, selectedLevel, selectedLanguage, sortBy]);
+  }, [initialQuery, selectedLevel, selectedLanguage, sortBy]);
 
   useEffect(() => {
     let cancelled = false;
@@ -195,7 +193,6 @@ export function CourseSearchView({
     api
       .listPublicCourses({
         q: initialQuery.trim() || undefined,
-        category: selectedCategory !== 'all' ? selectedCategory : undefined,
         level: selectedLevel !== 'all' ? selectedLevel : undefined,
         language: selectedLanguage !== 'all' ? selectedLanguage : undefined,
         sort: sortBy,
@@ -207,9 +204,6 @@ export function CourseSearchView({
         setCourses(res.courses);
         setTotal(res.total);
         setTotalPages(res.totalPages);
-        if (res.categories && res.categories.length > 0) {
-          setAllCategories(res.categories);
-        }
       })
       .catch(() => {
         if (cancelled) return;
@@ -223,15 +217,8 @@ export function CourseSearchView({
     return () => {
       cancelled = true;
     };
-  }, [api, initialQuery, selectedCategory, selectedLevel, selectedLanguage, sortBy, page]);
+  }, [api, initialQuery, selectedLevel, selectedLanguage, sortBy, page]);
 
-  const categories = useMemo(
-    () =>
-      allCategories.length > 0
-        ? allCategories
-        : Array.from(new Set(courses.map((c) => c.category).filter(Boolean))).sort(),
-    [allCategories, courses],
-  );
   const levels = useMemo(
     () => ['Beginner', 'Intermediate', 'Advanced'],
     [],
@@ -285,17 +272,6 @@ export function CourseSearchView({
         {/* Custom Filter Pills + Sort Dropdown */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <PillDropdown
-              ariaLabel="Filter by category"
-              displayLabel={selectedCategory === 'all' ? 'Category: All' : selectedCategory}
-              value={selectedCategory}
-              options={[
-                { value: 'all', label: 'Category: All' },
-                ...categories.map((cat) => ({ value: cat, label: cat })),
-              ]}
-              onChange={setSelectedCategory}
-            />
-
             <PillDropdown
               ariaLabel="Filter by level"
               displayLabel={selectedLevel === 'all' ? 'Level: All' : selectedLevel}
