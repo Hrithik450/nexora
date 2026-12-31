@@ -93,6 +93,25 @@ export function LessonPlayerView({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const lastSyncRef = useRef<number>(0);
   const restoredPositionIdRef = useRef<string | null>(null);
+  const tabBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [tabIndicator, setTabIndicator] = useState<{ left: number; width: number }>({
+    left: 0,
+    width: 0,
+  });
+
+  useEffect(() => {
+    const updateIndicator = () => {
+      const btn = tabBtnRefs.current[tab];
+      if (!btn || btn.offsetWidth === 0) return;
+      setTabIndicator({ left: btn.offsetLeft, width: btn.offsetWidth });
+    };
+    const raf = window.requestAnimationFrame(updateIndicator);
+    window.addEventListener('resize', updateIndicator);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener('resize', updateIndicator);
+    };
+  }, [tab, course.reviews.length, course.materials.length]);
 
   const videoMaterials = useMemo(
     () => course.materials.filter((m) => m.kind === 'video'),
@@ -617,7 +636,7 @@ export function LessonPlayerView({
           </div>
 
           {/* Sub-navigation Tabs matching Udemy */}
-          <div className="flex flex-wrap gap-5 border-b border-[#d1d7dc] sm:gap-6">
+          <div className="relative flex flex-nowrap items-center gap-5 overflow-x-auto whitespace-nowrap border-b border-[#d1d7dc] sm:gap-6 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           {(
             [
               { id: 'content', label: 'Course content', mobileOnly: true },
@@ -630,20 +649,40 @@ export function LessonPlayerView({
             return (
               <button
                 key={item.id}
+                ref={(el) => {
+                  tabBtnRefs.current[item.id] = el;
+                }}
                 type="button"
-                onClick={() => setTab(item.id)}
-                className={`border-b-2 pb-2.5 text-xs font-bold transition cursor-pointer sm:text-sm ${
+                onClick={(e) => {
+                  setTab(item.id);
+                  e.currentTarget.scrollIntoView({
+                    behavior: 'smooth',
+                    inline: 'center',
+                    block: 'nearest',
+                  });
+                }}
+                className={`shrink-0 pb-2.5 text-xs font-bold transition-colors duration-200 cursor-pointer sm:text-sm ${
                   item.mobileOnly ? 'lg:hidden' : ''
                 } ${
                   active
-                    ? 'border-[#6d28d2] text-[#1c1d1f]'
-                    : 'border-transparent text-[#6a6f73] hover:text-[#1c1d1f]'
+                    ? 'text-[#1c1d1f]'
+                    : 'text-[#6a6f73] hover:text-[#1c1d1f]'
                 }`}
               >
                 {item.label}
               </button>
             );
           })}
+          {tabIndicator.width > 0 ? (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-0 left-0 h-[2px] bg-[#6d28d2] transition-all duration-300 ease-out"
+              style={{
+                transform: `translateX(${tabIndicator.left}px)`,
+                width: `${tabIndicator.width}px`,
+              }}
+            />
+          ) : null}
         </div>
 
         {/* TAB: COURSE CONTENT (Mobile only) */}
