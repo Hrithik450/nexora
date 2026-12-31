@@ -4,6 +4,7 @@ import type { LmsClient } from '@lms/sdk';
 import type { Material, UserRole } from '@lms/shared';
 import { Button } from '../components/button.js';
 import { Modal } from '../components/modal.js';
+import { useSlidingTabIndicator } from '../utils/use-sliding-indicator.js';
 import { DocumentViewerContent } from './document-viewer.js';
 import { HlsVideo } from './hls-video.js';
 
@@ -58,6 +59,11 @@ export function SecureMediaModal({
   const [refreshKey, setRefreshKey] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [viewingResource, setViewingResource] = useState<Material | null>(null);
+  const { indicator: tabIndicator, setItemRef: setTabRef } = useSlidingTabIndicator(activeTab, [
+    material?.id,
+    material?.kind,
+    resources.length,
+  ]);
 
   useEffect(() => {
     setActiveTab('content');
@@ -146,25 +152,25 @@ export function SecureMediaModal({
         {/* Root Tabs: Content | Resources + Close Button */}
         <div className="flex shrink-0 items-center justify-between gap-4 border-b border-[#eaecf0]">
           {isVideo ? (
-            <div className="flex items-center gap-6 self-end">
+            <div className="relative flex items-center gap-6 self-end">
               <button
+                ref={setTabRef('content')}
                 type="button"
                 onClick={() => setActiveTab('content')}
-                className={`-mb-px border-b-2 pb-3 text-sm font-semibold transition cursor-pointer ${
-                  activeTab === 'content'
-                    ? 'border-[#5b3df5] text-[#101828]'
-                    : 'border-transparent text-[#667085] hover:text-[#101828]'
+                className={`-mb-px pb-3 text-sm font-semibold transition-colors duration-200 cursor-pointer ${
+                  activeTab === 'content' ? 'text-[#101828]' : 'text-[#667085] hover:text-[#101828]'
                 }`}
               >
                 Content
               </button>
               <button
+                ref={setTabRef('resources')}
                 type="button"
                 onClick={() => setActiveTab('resources')}
-                className={`-mb-px inline-flex items-center gap-1.5 border-b-2 pb-3 text-sm font-semibold transition cursor-pointer ${
+                className={`-mb-px inline-flex items-center gap-1.5 pb-3 text-sm font-semibold transition-colors duration-200 cursor-pointer ${
                   activeTab === 'resources'
-                    ? 'border-[#5b3df5] text-[#101828]'
-                    : 'border-transparent text-[#667085] hover:text-[#101828]'
+                    ? 'text-[#101828]'
+                    : 'text-[#667085] hover:text-[#101828]'
                 }`}
               >
                 <span>Resources</span>
@@ -174,6 +180,16 @@ export function SecureMediaModal({
                   </span>
                 ) : null}
               </button>
+              {tabIndicator.width > 0 ? (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-px left-0 h-[2px] bg-[#5b3df5] transition-all duration-300 ease-out"
+                  style={{
+                    transform: `translateX(${tabIndicator.left}px)`,
+                    width: `${tabIndicator.width}px`,
+                  }}
+                />
+              ) : null}
             </div>
           ) : (
             <p className="truncate pb-3 text-sm font-semibold text-[#101828]">{material.title}</p>

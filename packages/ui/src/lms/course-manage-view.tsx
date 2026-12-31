@@ -35,6 +35,7 @@ import { Modal } from '../components/modal.js';
 import { CourseManageSkeleton } from '../components/skeleton.js';
 import { toast } from '../components/toast.js';
 import { readVideoDurationSeconds } from '../utils/media.js';
+import { useSlidingTabIndicator } from '../utils/use-sliding-indicator.js';
 import { CourseAnalytics } from './course-analytics.js';
 import { DocumentViewerModal } from './document-viewer.js';
 import { SecureMediaModal } from './secure-media-modal.js';
@@ -131,6 +132,12 @@ export function CourseManageView({
   }, []);
   const [teacherSearch, setTeacherSearch] = useState('');
   const [studentSearch, setStudentSearch] = useState('');
+  const { indicator: tabIndicator, setItemRef: setTabRef } = useSlidingTabIndicator(activeTab, [
+    Boolean(course),
+    course?.teachers.length ?? 0,
+    course?.students.length ?? 0,
+    course?.reviews.length ?? 0,
+  ]);
   const [collapsedSections, setCollapsedSections] = useState<Set<string>>(new Set());
 
   // Modals & Drawers
@@ -741,7 +748,7 @@ export function CourseManageView({
         </div>
 
         {/* Sub-navigation Tabs */}
-        <div className="flex items-center gap-6 overflow-x-auto whitespace-nowrap border-b border-[#eaecf0] text-sm [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+        <div className="relative flex items-center gap-6 overflow-x-auto whitespace-nowrap border-b border-[#eaecf0] text-sm [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           {(
             [
               { id: 'analytics', label: 'Analytics' },
@@ -761,18 +768,34 @@ export function CourseManageView({
             return (
               <button
                 key={tab.id}
+                ref={setTabRef(tab.id)}
                 type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={`shrink-0 border-b-2 pb-3 text-xs font-semibold transition sm:text-sm cursor-pointer ${
-                  active
-                    ? 'border-[#5b3df5] text-[#101828]'
-                    : 'border-transparent text-[#667085] hover:text-[#101828]'
+                onClick={(e) => {
+                  setActiveTab(tab.id);
+                  e.currentTarget.scrollIntoView({
+                    behavior: 'smooth',
+                    inline: 'center',
+                    block: 'nearest',
+                  });
+                }}
+                className={`shrink-0 pb-3 text-xs font-semibold transition-colors duration-200 sm:text-sm cursor-pointer ${
+                  active ? 'text-[#101828]' : 'text-[#667085] hover:text-[#101828]'
                 }`}
               >
                 {tab.label}
               </button>
             );
           })}
+          {tabIndicator.width > 0 ? (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-0 left-0 h-[2px] bg-[#5b3df5] transition-all duration-300 ease-out"
+              style={{
+                transform: `translateX(${tabIndicator.left}px)`,
+                width: `${tabIndicator.width}px`,
+              }}
+            />
+          ) : null}
         </div>
       </div>
 
