@@ -110,20 +110,50 @@ coursesRouter.get('/public', async (c) => {
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
   const safePage = Math.min(page, totalPages);
 
-  const [rows, catRows] = await Promise.all([
+  const orderByClauses: SQL[] = (() => {
+    if (sortParam === 'newest') {
+      return [desc(courses.createdAt), asc(courses.title)];
+    }
+    if (sortParam === 'popular') {
+      return [
+        sql`(coalesce((select count(*) from course_students where course_id = ${courses.id}), 0) + coalesce(${courses.baseReviewCount}, 0) + coalesce((select count(*) from course_reviews where course_id = ${courses.id}), 0)) desc`,
+        desc(courses.baseRating),
+        desc(courses.createdAt),
+      ];
+    }
+    // 'relevant'
+    if (qParam) {
+      const prefixPattern = `${qParam}%`;
+      const containsPattern = `%${qParam}%`;
+      return [
+        sql`case when ${ilike(courses.title, prefixPattern)} then 3 when ${ilike(courses.title, containsPattern)} then 2 when ${ilike(courses.category, containsPattern)} then 1 else 0 end desc`,
+        desc(courses.baseRating),
+        desc(courses.baseReviewCount),
+        desc(courses.createdAt),
+      ];
+    }
+    return [desc(courses.baseRating), desc(courses.baseReviewCount), desc(courses.createdAt)];
+  })();
+
+  const [rows, catRows, langRows] = await Promise.all([
     db
       .select()
       .from(courses)
       .where(and(...conditions))
-      .orderBy(sortParam === 'newest' ? desc(courses.createdAt) : desc(courses.createdAt))
+      .orderBy(...orderByClauses)
       .limit(pageSize)
       .offset((safePage - 1) * pageSize),
     db
       .selectDistinct({ category: courses.category })
       .from(courses)
       .where(eq(courses.isPublished, true)),
+    db
+      .selectDistinct({ language: courses.language })
+      .from(courses)
+      .where(eq(courses.isPublished, true)),
   ]);
   const categories = catRows.map((r) => r.category).filter(Boolean).sort();
+  const languages = langRows.map((r) => r.language).filter(Boolean).sort();
 
   const courseIds = rows.map((r) => r.id);
   const [teacherCounts, studentCounts, materialCounts, videoDurations, reviewStats] =
@@ -191,6 +221,7 @@ coursesRouter.get('/public', async (c) => {
     pageSize,
     totalPages,
     categories,
+    languages,
   };
   publicCoursesCache.set(cacheKey, payload);
   return c.json(payload);

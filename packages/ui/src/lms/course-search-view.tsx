@@ -173,6 +173,7 @@ export function CourseSearchView({
   onLogout,
 }: CourseSearchViewProps) {
   const [courses, setCourses] = useState<Course[]>([]);
+  const [allLanguages, setAllLanguages] = useState<string[]>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -204,6 +205,9 @@ export function CourseSearchView({
         setCourses(res.courses);
         setTotal(res.total);
         setTotalPages(res.totalPages);
+        if (res.languages && res.languages.length > 0) {
+          setAllLanguages(res.languages);
+        }
       })
       .catch(() => {
         if (cancelled) return;
@@ -224,16 +228,15 @@ export function CourseSearchView({
     [],
   );
   const languages = useMemo(
-    () => Array.from(new Set(courses.map((c) => c.language).filter(Boolean))).sort(),
-    [courses],
+    () =>
+      allLanguages.length > 0
+        ? allLanguages
+        : Array.from(new Set(courses.map((c) => c.language).filter(Boolean))).sort(),
+    [allLanguages, courses],
   );
 
-  const filteredCourses = useMemo(() => {
-    if (sortBy === 'popular') {
-      return [...courses].sort((a, b) => (b.studentCount ?? 0) - (a.studentCount ?? 0));
-    }
-    return courses;
-  }, [courses, sortBy]);
+  // Backend handles sorting across all matching pages; preserve server order.
+  const filteredCourses = courses;
 
   const handleOpen = (courseId: string) => {
     if (isAuthenticated && onOpenCourse) {

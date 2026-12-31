@@ -236,6 +236,7 @@ export class LmsClient {
     pageSize: number;
     totalPages: number;
     categories?: string[];
+    languages?: string[];
   }> {
     const query = new URLSearchParams();
     if (params?.q) query.set('q', params.q);
@@ -253,6 +254,7 @@ export class LmsClient {
       pageSize: number;
       totalPages: number;
       categories?: string[];
+      languages?: string[];
     }>(`/api/courses/public${qs ? `?${qs}` : ''}`);
   }
 
