@@ -276,7 +276,7 @@ export function LmsAppShell({
       window.cancelAnimationFrame(raf);
       window.removeEventListener('resize', updateIndicator);
     };
-  }, [activeNavId, user?.role, mobileNavOpen]);
+  }, [activeNavId, user?.role, mobileNavOpen, booting, route.kind]);
 
   const openDashboard = useCallback(() => {
     if (!user) {
@@ -690,9 +690,9 @@ export function LmsAppShell({
                       setMobileNavOpen(false);
                       item.onClick();
                     }}
-                    className={`relative z-10 flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-left text-sm font-bold transition-colors duration-200 cursor-pointer ${
+                    className={`relative z-10 flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-left text-sm font-bold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 cursor-pointer ${
                       item.active
-                        ? 'text-[#1c1d1f]'
+                        ? `${!navIndicator.visible ? 'bg-[#eceb98] shadow-xs ' : ''}text-[#1c1d1f]`
                         : 'text-white/85 hover:bg-white/12 hover:text-white'
                     }`}
                   >
