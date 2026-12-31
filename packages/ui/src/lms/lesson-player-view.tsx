@@ -816,25 +816,31 @@ export function LessonPlayerView({
                 return (
                   <Card
                     key={m.id}
-                    className="flex flex-wrap items-center justify-between gap-3 !px-3.5 !py-2.5"
+                    className="flex flex-col gap-3 !px-4 !py-3.5 sm:flex-row sm:items-center sm:justify-between"
                   >
-                    <div className="min-w-0 space-y-0.5">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <FileText className="h-4 w-4 shrink-0 text-[#6d28d2]" />
-                        <span className="truncate text-sm font-bold text-[#1c1d1f]">{m.title}</span>
-                        {isViewOnly ? (
-                          <span className="inline-flex items-center gap-1 rounded-[4px] border border-[#d1d7dc] bg-[#f7f9fa] px-2 py-0.5 text-[10px] font-semibold text-[#6a6f73]">
-                            <Lock className="h-2.5 w-2.5" /> View Only
+                    <div className="flex min-w-0 flex-1 items-start gap-3">
+                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-[#f3e8ff] text-[#6d28d2]">
+                        <FileText className="h-4 w-4" />
+                      </span>
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <h4 className="line-clamp-2 text-sm font-bold leading-snug text-[#1c1d1f]">
+                          {m.title}
+                        </h4>
+                        <div className="flex flex-wrap items-center gap-2 text-xs text-[#6a6f73]">
+                          <span>
+                            {m.fileName ?? 'Study Note'} ·{' '}
+                            {m.sizeBytes > 0 ? `${(m.sizeBytes / 1024).toFixed(1)} KB` : 'Text'}
                           </span>
-                        ) : null}
+                          {isViewOnly ? (
+                            <span className="inline-flex items-center gap-1 rounded-[4px] border border-[#d1d7dc] bg-[#f7f9fa] px-1.5 py-0.5 text-[10px] font-semibold text-[#6a6f73]">
+                              <Lock className="h-2.5 w-2.5" /> View Only
+                            </span>
+                          ) : null}
+                        </div>
                       </div>
-                      <p className="text-xs text-[#6a6f73]">
-                        {m.fileName ?? 'Study Note'} ·{' '}
-                        {m.sizeBytes > 0 ? `${(m.sizeBytes / 1024).toFixed(1)} KB` : 'Text'}
-                      </p>
                     </div>
 
-                    <div className="flex shrink-0 items-center gap-2">
+                    <div className="flex shrink-0 items-center justify-end gap-2">
                       {canView ? (
                         <Button
                           size="sm"
