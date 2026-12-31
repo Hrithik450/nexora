@@ -147,7 +147,6 @@ export function LandingView({
   const [bannerOpen, setBannerOpen] = useState(true);
   const [slideIdx, setSlideIdx] = useState(0);
   const [activeTab, setActiveTab] = useState("All");
-  const [showAllCourses, setShowAllCourses] = useState(false);
   const [courses, setCourses] = useState<Course[]>([]);
   const [loadingCourses, setLoadingCourses] = useState(true);
   const tabBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -204,9 +203,7 @@ export function LandingView({
     );
   }, [courses, activeTab]);
 
-  const visibleCourses = showAllCourses
-    ? filteredCourses
-    : filteredCourses.slice(0, 4);
+  const visibleCourses = filteredCourses.slice(0, 4);
 
   const handleSelectCourse = (courseId: string) => {
     if (isAuthenticated && onOpenCourse) {
@@ -399,21 +396,13 @@ export function LandingView({
                   : "Sign in with your account to unlock courses, streaming lectures, and study resources assigned to you."}
               </p>
             </div>
-            {filteredCourses.length > 1 || showAllCourses ? (
+            {filteredCourses.length > 1 && onSearch ? (
               <button
                 type="button"
-                onClick={() => {
-                  if (filteredCourses.length > 4 || showAllCourses) {
-                    setShowAllCourses((prev) => !prev);
-                  } else if (onSearch && activeTab !== "All") {
-                    onSearch(activeTab);
-                  }
-                }}
+                onClick={() => onSearch(activeTab === "All" ? "" : activeTab)}
                 className="ml-auto shrink-0 self-end text-sm font-bold text-[#6d28d2] hover:text-[#5022c3] hover:underline cursor-pointer"
               >
-                {showAllCourses
-                  ? "Show less"
-                  : `View all (${filteredCourses.length})`}
+                View all
               </button>
             ) : null}
           </div>

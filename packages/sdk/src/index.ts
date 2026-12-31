@@ -221,12 +221,39 @@ export class LmsClient {
     );
   }
 
-  listPublicCourses(params?: { q?: string; category?: string }): Promise<{ courses: Course[] }> {
+  listPublicCourses(params?: {
+    q?: string;
+    category?: string;
+    level?: string;
+    language?: string;
+    sort?: string;
+    page?: number;
+    pageSize?: number;
+  }): Promise<{
+    courses: Course[];
+    total: number;
+    page: number;
+    pageSize: number;
+    totalPages: number;
+    categories?: string[];
+  }> {
     const query = new URLSearchParams();
     if (params?.q) query.set('q', params.q);
     if (params?.category) query.set('category', params.category);
+    if (params?.level) query.set('level', params.level);
+    if (params?.language) query.set('language', params.language);
+    if (params?.sort) query.set('sort', params.sort);
+    if (params?.page) query.set('page', String(params.page));
+    if (params?.pageSize) query.set('pageSize', String(params.pageSize));
     const qs = query.toString();
-    return this.request<{ courses: Course[] }>(`/api/courses/public${qs ? `?${qs}` : ''}`);
+    return this.request<{
+      courses: Course[];
+      total: number;
+      page: number;
+      pageSize: number;
+      totalPages: number;
+      categories?: string[];
+    }>(`/api/courses/public${qs ? `?${qs}` : ''}`);
   }
 
   listCourses(options?: {

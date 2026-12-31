@@ -48,9 +48,16 @@ const coursesListCache = new MemoryCache<{
   totalPages: number;
 }>({ defaultTtlMs: 10_000, maxSize: 1000 });
 
-const publicCoursesCache = new MemoryCache<{ courses: ReturnType<typeof toCourse>[] }>({
+const publicCoursesCache = new MemoryCache<{
+  courses: ReturnType<typeof toCourse>[];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+  categories: string[];
+}>({
   defaultTtlMs: 15_000,
-  maxSize: 50,
+  maxSize: 100,
 });
 
 export const coursesRouter = new Hono();
@@ -58,7 +65,18 @@ export const coursesRouter = new Hono();
 coursesRouter.get('/public', async (c) => {
   const qParam = c.req.query('q')?.trim() ?? '';
   const categoryParam = c.req.query('category')?.trim() ?? '';
-  const cacheKey = `public:${qParam.toLowerCase()}:${categoryParam.toLowerCase()}`;
+  const levelParam = c.req.query('level')?.trim() ?? '';
+  const languageParam = c.req.query('language')?.trim() ?? '';
+  const sortParam = c.req.query('sort')?.trim() ?? 'relevant';
+  const rawPage = c.req.query('page');
+  const rawPageSize = c.req.query('pageSize');
+  const hasPagination = rawPage !== undefined || rawPageSize !== undefined;
+  const page = Math.max(1, Number.parseInt(rawPage ?? '1', 10) || 1);
+  const pageSize = hasPagination
+    ? Math.min(48, Math.max(1, Number.parseInt(rawPageSize ?? '12', 10) || 12))
+    : 100;
+
+  const cacheKey = `public:${qParam.toLowerCase()}:${categoryParam.toLowerCase()}:${levelParam.toLowerCase()}:${languageParam.toLowerCase()}:${sortParam}:${page}:${pageSize}`;
   const cached = publicCoursesCache.get(cacheKey);
   if (cached) {
     return c.json(cached);
@@ -67,6 +85,12 @@ coursesRouter.get('/public', async (c) => {
   const conditions: SQL[] = [eq(courses.isPublished, true)];
   if (categoryParam && categoryParam.toLowerCase() !== 'all') {
     conditions.push(eq(courses.category, categoryParam));
+  }
+  if (levelParam && levelParam.toLowerCase() !== 'all') {
+    conditions.push(eq(courses.level, levelParam));
+  }
+  if (languageParam && languageParam.toLowerCase() !== 'all') {
+    conditions.push(eq(courses.language, languageParam));
   }
   if (qParam) {
     const pattern = `%${qParam}%`;
@@ -78,12 +102,28 @@ coursesRouter.get('/public', async (c) => {
     if (searchCond) conditions.push(searchCond);
   }
 
-  const rows = await db
-    .select()
+  const [{ total }] = await db
+    .select({ total: sql<number>`count(*)::int` })
     .from(courses)
-    .where(and(...conditions))
-    .orderBy(desc(courses.createdAt))
-    .limit(50);
+    .where(and(...conditions));
+
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const safePage = Math.min(page, totalPages);
+
+  const [rows, catRows] = await Promise.all([
+    db
+      .select()
+      .from(courses)
+      .where(and(...conditions))
+      .orderBy(sortParam === 'newest' ? desc(courses.createdAt) : desc(courses.createdAt))
+      .limit(pageSize)
+      .offset((safePage - 1) * pageSize),
+    db
+      .selectDistinct({ category: courses.category })
+      .from(courses)
+      .where(eq(courses.isPublished, true)),
+  ]);
+  const categories = catRows.map((r) => r.category).filter(Boolean).sort();
 
   const courseIds = rows.map((r) => r.id);
   const [teacherCounts, studentCounts, materialCounts, videoDurations, reviewStats] =
@@ -146,6 +186,11 @@ coursesRouter.get('/public', async (c) => {
         ),
       });
     }),
+    total,
+    page: safePage,
+    pageSize,
+    totalPages,
+    categories,
   };
   publicCoursesCache.set(cacheKey, payload);
   return c.json(payload);

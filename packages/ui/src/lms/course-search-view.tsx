@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, ChevronDown, Star } from 'lucide-react';
 import type { LmsClient } from '@lms/sdk';
 import type { Course } from '@lms/shared';
+import { Button } from '../components/button.js';
 import { Card } from '../components/card.js';
 import { CourseCardGridSkeleton } from '../components/skeleton.js';
 import courseCloud from '../assets/course-cloud.jpg';
@@ -172,6 +173,11 @@ export function CourseSearchView({
   onLogout,
 }: CourseSearchViewProps) {
   const [courses, setCourses] = useState<Course[]>([]);
+  const [allCategories, setAllCategories] = useState<string[]>([]);
+  const [total, setTotal] = useState(0);
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const pageSize = 12;
   const [loading, setLoading] = useState(true);
 
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -180,15 +186,36 @@ export function CourseSearchView({
   const [sortBy, setSortBy] = useState<SortOption>('relevant');
 
   useEffect(() => {
+    setPage(1);
+  }, [initialQuery, selectedCategory, selectedLevel, selectedLanguage, sortBy]);
+
+  useEffect(() => {
     let cancelled = false;
     setLoading(true);
     api
-      .listPublicCourses()
+      .listPublicCourses({
+        q: initialQuery.trim() || undefined,
+        category: selectedCategory !== 'all' ? selectedCategory : undefined,
+        level: selectedLevel !== 'all' ? selectedLevel : undefined,
+        language: selectedLanguage !== 'all' ? selectedLanguage : undefined,
+        sort: sortBy,
+        page,
+        pageSize,
+      })
       .then((res) => {
-        if (!cancelled) setCourses(res.courses);
+        if (cancelled) return;
+        setCourses(res.courses);
+        setTotal(res.total);
+        setTotalPages(res.totalPages);
+        if (res.categories && res.categories.length > 0) {
+          setAllCategories(res.categories);
+        }
       })
       .catch(() => {
-        if (!cancelled) setCourses([]);
+        if (cancelled) return;
+        setCourses([]);
+        setTotal(0);
+        setTotalPages(1);
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -196,15 +223,18 @@ export function CourseSearchView({
     return () => {
       cancelled = true;
     };
-  }, [api]);
+  }, [api, initialQuery, selectedCategory, selectedLevel, selectedLanguage, sortBy, page]);
 
   const categories = useMemo(
-    () => Array.from(new Set(courses.map((c) => c.category).filter(Boolean))).sort(),
-    [courses],
+    () =>
+      allCategories.length > 0
+        ? allCategories
+        : Array.from(new Set(courses.map((c) => c.category).filter(Boolean))).sort(),
+    [allCategories, courses],
   );
   const levels = useMemo(
-    () => Array.from(new Set(courses.map((c) => c.level).filter(Boolean))).sort(),
-    [courses],
+    () => ['Beginner', 'Intermediate', 'Advanced'],
+    [],
   );
   const languages = useMemo(
     () => Array.from(new Set(courses.map((c) => c.language).filter(Boolean))).sort(),
@@ -212,28 +242,11 @@ export function CourseSearchView({
   );
 
   const filteredCourses = useMemo(() => {
-    const q = initialQuery.trim().toLowerCase();
-    const list = courses.filter((c) => {
-      if (q) {
-        const hay = `${c.title} ${c.description ?? ''} ${c.category} ${c.level}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      if (selectedCategory !== 'all' && c.category !== selectedCategory) return false;
-      if (selectedLevel !== 'all' && c.level !== selectedLevel) return false;
-      if (selectedLanguage !== 'all' && c.language !== selectedLanguage) return false;
-      return true;
-    });
-
-    if (sortBy === 'newest') {
-      return [...list].sort(
-        (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
-      );
-    }
     if (sortBy === 'popular') {
-      return [...list].sort((a, b) => (b.studentCount ?? 0) - (a.studentCount ?? 0));
+      return [...courses].sort((a, b) => (b.studentCount ?? 0) - (a.studentCount ?? 0));
     }
-    return list;
-  }, [courses, initialQuery, selectedCategory, selectedLevel, selectedLanguage, sortBy]);
+    return courses;
+  }, [courses, sortBy]);
 
   const handleOpen = (courseId: string) => {
     if (isAuthenticated && onOpenCourse) {
@@ -264,8 +277,7 @@ export function CourseSearchView({
       <main className="mx-auto max-w-[1340px] space-y-5 px-4 py-5 sm:px-6 sm:py-6">
         {initialQuery.trim() ? (
           <p className="text-xs text-[#6a6f73]">
-            Showing {filteredCourses.length}{' '}
-            {filteredCourses.length === 1 ? 'result' : 'results'} for{' '}
+            Showing {total} {total === 1 ? 'result' : 'results'} for{' '}
             <strong className="text-[#1c1d1f]">&ldquo;{initialQuery.trim()}&rdquo;</strong>
           </p>
         ) : null}
@@ -381,6 +393,42 @@ export function CourseSearchView({
             })}
           </div>
         )}
+
+        {!loading && total > 0 ? (
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#eaecf0] pt-4 text-xs text-[#667085]">
+            <span>
+              Showing {(page - 1) * pageSize + 1}–{Math.min(page * pageSize, total)} of {total}{' '}
+              {total === 1 ? 'course' : 'courses'}
+            </span>
+            <div className="flex items-center gap-2">
+              <Button
+                size="sm"
+                variant="secondary"
+                disabled={page <= 1}
+                onClick={() => {
+                  setPage((p) => Math.max(1, p - 1));
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              >
+                Previous
+              </Button>
+              <span className="font-medium tabular-nums text-[#344054]">
+                Page {page} of {totalPages}
+              </span>
+              <Button
+                size="sm"
+                variant="secondary"
+                disabled={page >= totalPages}
+                onClick={() => {
+                  setPage((p) => Math.min(totalPages, p + 1));
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              >
+                Next
+              </Button>
+            </div>
+          </div>
+        ) : null}
       </main>
     </div>
   );

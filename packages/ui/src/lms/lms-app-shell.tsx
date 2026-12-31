@@ -335,7 +335,7 @@ export function LmsAppShell({
             siteName={settings.siteName}
             onOpenLogin={() => navigate('/login')}
             onOpenRegister={() => navigate('/signup')}
-            onSearch={(q) => navigate(`/search?q=${encodeURIComponent(q)}`)}
+            onSearch={(q) => navigate(q.trim() ? `/search?q=${encodeURIComponent(q.trim())}` : '/search')}
             onOpenPage={(slug) => navigate(`/${slug}`)}
           />
         );
@@ -358,7 +358,7 @@ export function LmsAppShell({
             api={api}
             siteName={settings.siteName}
             initialQuery={route.query}
-            onSearch={(q) => navigate(`/search?q=${encodeURIComponent(q)}`)}
+            onSearch={(q) => navigate(q.trim() ? `/search?q=${encodeURIComponent(q.trim())}` : '/search')}
             onBackHome={() => navigate('/')}
             onOpenLogin={() => navigate('/login')}
             onOpenRegister={() => navigate('/signup')}
@@ -407,7 +407,7 @@ export function LmsAppShell({
                   : `/courses/${courseId}`,
             )
           }
-          onSearch={(q) => navigate(`/search?q=${encodeURIComponent(q)}`)}
+          onSearch={(q) => navigate(q.trim() ? `/search?q=${encodeURIComponent(q.trim())}` : '/search')}
           onOpenPage={(slug) => navigate(`/${slug}`)}
           onLogout={() => void handleLogout()}
         />
@@ -437,7 +437,7 @@ export function LmsAppShell({
           initialQuery={route.query}
           isAuthenticated
           dashboardLabel={user.role === 'student' ? 'My Courses' : 'Dashboard'}
-          onSearch={(q) => navigate(`/search?q=${encodeURIComponent(q)}`)}
+          onSearch={(q) => navigate(q.trim() ? `/search?q=${encodeURIComponent(q.trim())}` : '/search')}
           onBackHome={() => navigate('/')}
           onOpenLogin={() => navigate(defaultPathForRole(user.role))}
           onOpenRegister={() => navigate(defaultPathForRole(user.role))}
