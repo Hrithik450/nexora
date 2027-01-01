@@ -8,14 +8,14 @@ import { LmsAppShell, useTheme } from '@lms/ui';
 const configuredApiUrl = import.meta.env.VITE_MOBILE_API_URL ?? import.meta.env.VITE_API_URL;
 const apiBaseUrl =
   Capacitor.isNativePlatform() && (!configuredApiUrl || configuredApiUrl.includes('localhost'))
-    ? 'http://192.168.1.4:3001'
-    : (configuredApiUrl ?? 'http://192.168.1.4:3001');
+    ? 'https://nexora.mhrithik.com'
+    : (configuredApiUrl ?? 'https://nexora.mhrithik.com');
 
 const configuredWebUrl = import.meta.env.VITE_MOBILE_WEB_URL ?? import.meta.env.VITE_WEB_URL;
 const webAppUrl =
   Capacitor.isNativePlatform() && (!configuredWebUrl || configuredWebUrl.includes('localhost'))
-    ? 'http://192.168.1.4:5173'
-    : (configuredWebUrl ?? 'http://192.168.1.4:5173');
+    ? 'https://nexora.mhrithik.com'
+    : (configuredWebUrl ?? 'https://nexora.mhrithik.com');
 
 export function App() {
   const { theme } = useTheme();

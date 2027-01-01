@@ -118,11 +118,24 @@ export function LoginView({
     }
   };
 
-  const handleGoogleContinue = () => {
+  const handleGoogleContinue = async () => {
     setError(null);
     setGoogleNotice(null);
 
-    if (!googleStatus.redirectFlowReady) {
+    let status = googleStatus;
+    if (!status.redirectFlowReady) {
+      try {
+        status = await api.googleAuthStatus();
+        setGoogleStatus(status);
+      } catch {
+        setError(
+          'Unable to reach the server to start Google Sign-In. Please check your connection and try again.',
+        );
+        return;
+      }
+    }
+
+    if (!status.redirectFlowReady) {
       setGoogleNotice(
         'Google Sign-In is wired on the server and waiting for GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in .env.',
       );
